@@ -40,9 +40,7 @@ export const getRecommendation = async (req, res) => {
       },
     });
 
-    const menuById = new Map(
-      availableMenuItems.map((item) => [item.id, item]),
-    );
+    const menuById = new Map(availableMenuItems.map((item) => [item.id, item]));
     const cartIds = new Set(items.map(({ menuItemId }) => menuItemId));
 
     // Skip suggestions if a cart item is no longer available on this menu.
@@ -60,9 +58,7 @@ export const getRecommendation = async (req, res) => {
     );
 
     const recommendedIds = await recommendAddOns(cart, candidates);
-    const candidatesById = new Map(
-      candidates.map((item) => [item.id, item]),
-    );
+    const candidatesById = new Map(candidates.map((item) => [item.id, item]));
 
     const recommendations = recommendedIds
       .map((id) => candidatesById.get(id))

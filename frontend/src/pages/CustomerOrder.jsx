@@ -18,6 +18,7 @@ export default function CustomerOrder() {
 
   const [showSuccess, setShowSuccess] = useState(false);
   const [trackingLink, setTrackingLink] = useState('');
+  const [recommendationResult, setRecommendationResult] = useState(null);
 
   useEffect(() => {
     let active = true;
@@ -60,6 +61,51 @@ export default function CustomerOrder() {
       active = false;
     };
   }, [restaurantId]);
+
+  useEffect(() => {
+    if (!restaurantId || cart.length === 0) return;
+
+    const controller = new AbortController();
+
+    const timer = setTimeout(async () => {
+      try {
+        const { data } = await api.post(
+          "/menu/recommendations",
+          {
+            restaurantId,
+            items: cart.map(({ id, qty }) => ({
+              menuItemId: id,
+              quantity: qty,
+            })),
+          },
+          { signal: controller.signal },
+        );
+
+        if (!controller.signal.aborted) {
+          setRecommendationResult({
+            cart,
+            restaurantId,
+            items: data.recommendations,
+          });
+        }
+      } catch (error) {
+        if (!controller.signal.aborted) {
+          console.error("Could not load recommendations:", error);
+        }
+      }
+    }, 600);
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [cart, restaurantId]);
+
+  const recommendations =
+    recommendationResult?.cart === cart &&
+      recommendationResult?.restaurantId === restaurantId
+      ? recommendationResult.items
+      : [];
 
   const categories = ['All', 'Burgers', 'Sides', 'Drinks', 'Salads', 'Wraps', 'Desserts'];
   const filteredItems = menuItems.filter(item => {
