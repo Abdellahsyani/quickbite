@@ -10,9 +10,15 @@ import { authenticateToken } from "../middlewares/authMiddleware.js";
 
 const router = Router();
 
+router.get("/", homepage);
 router.post("/register", register);
 router.post("/login", login);
-router.get("/restaurant", authenticateToken, authorizeRole("admin", "staff"), getRestaurant);
+router.get(
+  "/restaurant",
+  authenticateToken,
+  authorizeRole("admin", "staff"),
+  getRestaurant,
+);
 router.post(
   "/generate-invite",
   authenticateToken,
