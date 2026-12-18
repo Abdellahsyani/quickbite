@@ -10,7 +10,7 @@ import { authenticateToken } from "../middlewares/authMiddleware.js";
 
 const router = Router();
 
-router.get("/", homepage);
+router.get("/home", homepage);
 router.post("/register", register);
 router.post("/login", login);
 router.get(
