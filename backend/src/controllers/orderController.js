@@ -2,7 +2,78 @@ import jwt from "jsonwebtoken";
 import { prisma } from "../config/db.js";
 
 export const createOrderReview = async (req, res) => {
+  const orderId = Number(req.params.id);
+  const { token, rating, comment } = req.body ?? {};
 
+  if (
+    !Number.isSafeInteger(orderId) ||
+    orderId < 1 ||
+    orderId > 2_147_483_647
+  ) {
+    return res.status(400).json({ message: "Invalid order ID" });
+  }
+
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+    return res
+      .status(400)
+      .json({ message: "Rating must be an integer from 1 to 5" });
+  }
+
+  if (comment != null && typeof comment !== "string") {
+    return res.status(400).json({ message: "Comment must be text" });
+  }
+
+  try {
+    const claims = jwt.verify(token, process.env.JWT_SECRET);
+
+    if (claims.purpose !== "order-tracking" || claims.orderId !== orderId) {
+      return res
+        .status(401)
+        .json({ message: "Invalid or expired tracking link" });
+    }
+  } catch {
+    return res
+      .status(401)
+      .json({ message: "Invalid or expired tracking link" });
+  }
+
+  try {
+    const order = await prisma.order.findUnique({
+      where: { id: orderId },
+      select: { status: true, restaurantId: true },
+    });
+
+    if (!order) {
+      return res.status(404).json({ message: "Order not found" });
+    }
+
+    if (order.status !== "COMPLETED" || order.restaurantId === null) {
+      return res
+        .status(409)
+        .json({ message: "This order is not eligible for a review" });
+    }
+
+    const review = await prisma.restaurantReview.create({
+      data: {
+        orderId,
+        restaurantId: order.restaurantId,
+        rating,
+        comment: comment?.trim() || null,
+        publishedAt: new Date(),
+      },
+    });
+
+    return res.status(201).json({ review });
+  } catch (error) {
+    if (error.code === "P2002") {
+      return res
+        .status(409)
+        .json({ message: "This order already has a review" });
+    }
+
+    console.error("Unable to create order review:", error);
+    return res.status(500).json({ message: "Unable to save review" });
+  }
 };
 
 export const createOrder = async (req, res) => {
