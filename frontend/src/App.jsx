@@ -11,6 +11,7 @@ import AdminDashboard from './pages/AdminDashboard';
 import StaffManagement from './pages/stuffManagement';
 import ModeratorDashboard from './pages/ModeratorDashboard';
 import RestaurantQRPage from './pages/RestaurantQRPage';
+import HomePage from './pages/HomePage';
 
 export default function App() {
   return (
@@ -18,6 +19,7 @@ export default function App() {
       <Routes>
 
         {/* --- 1. PUBLIC ROUTES (Anyone can access these) --- */}
+        <Route path="/" element={<HomePage />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/track/:id" element={<TrackOrder />} />
@@ -29,11 +31,11 @@ export default function App() {
 
 
         {/* --- 2. STAFF LAYOUT (The shared sidebar/header) --- */}
-        <Route path="/" element={<Layout />}>
+        <Route element={<Layout />}>
 
           {/* KITCHEN STAFF & ADMIN: Both can see the Kanban Board */}
           <Route element={<ProtectedRoute allowedRoles={['admin', 'staff']} />}>
-            <Route index element={<LiveOrders />} />
+            <Route path="kitchen" element={<LiveOrders />} />
           </Route>
 
           {/* ADMIN ONLY: Only the owner can see the Dashboard and Edit the Menu */}

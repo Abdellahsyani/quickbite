@@ -14,6 +14,7 @@ const router = Router();
 
 router.post("/", createOrder);
 router.get("/:id/track", trackOrder);
+router.post("/:id/review", createOrderReview);
 router.get("/mine", authenticateToken, getMyOrder);
 
 router.use(authenticateToken);
