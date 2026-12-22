@@ -1,5 +1,13 @@
-import { ArrowUpRight, Utensils } from "lucide-react";
+import { ArrowUpRight, House, LogIn, Scan, Utensils } from "lucide-react";
 import { Link } from "react-router-dom";
+
+function HeaderLinkIcon({ icon: Icon }) {
+  return (
+    <span className="qb-header-link-icon" aria-hidden="true">
+      <Icon size={16} />
+    </span>
+  );
+}
 
 export default function PublicHeader({ home = false }) {
   return (
@@ -12,13 +20,23 @@ export default function PublicHeader({ home = false }) {
         <nav aria-label="Main navigation">
           {home ? (
             <>
-              <a href="#how-it-works">How it works</a>
-              <a href="#restaurants">Restaurants</a>
+              <a className="qb-header-link" href="#how-it-works">
+                <HeaderLinkIcon icon={Scan} /> How it works
+              </a>
+              <a className="qb-header-link" href="#restaurants">
+                <HeaderLinkIcon icon={Utensils} /> Restaurants
+              </a>
             </>
-          ) : <Link to="/">Home</Link>}
+          ) : (
+            <Link className="qb-header-link" to="/">
+              <HeaderLinkIcon icon={House} /> Home
+            </Link>
+          )}
         </nav>
         <div className="qb-header-actions">
-          <Link to="/login">Sign in</Link>
+          <Link className="qb-header-link" to="/login">
+            <HeaderLinkIcon icon={LogIn} /> Sign in
+          </Link>
           {home && (
             <Link to="/plans" className="qb-button qb-primary">
               Join as a restaurant <ArrowUpRight size={16} aria-hidden="true" />
