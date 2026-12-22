@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { Store, Mail, Lock, ArrowRight, User, MapPin, Phone } from 'lucide-react';
 import api from '../api'; // Your axios setup
+import { restaurantContactEmail } from '../restaurantContact';
 
 export default function Register() {
   const [searchParams] = useSearchParams();
@@ -24,7 +25,7 @@ export default function Register() {
             QuickBite is an invite-only restaurant management platform.
             If you are a restaurant owner looking to upgrade your operations, contact our sales team to purchase a license.
           </p>
-          <a href="mailto:syaniabdos@gmail.com" className="inline-block bg-blue-600 hover:bg-blue-700 text-white px-8 py-3.5 rounded-xl font-bold transition-all shadow-md active:scale-95">
+          <a href={`mailto:${restaurantContactEmail}`} className="inline-block bg-blue-600 hover:bg-blue-700 text-white px-8 py-3.5 rounded-xl font-bold transition-all shadow-md active:scale-95">
             Contact Sales Team
           </a>
         </div>

@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { BarChart3, Check, QrCode, Utensils } from "lucide-react";
 import PublicHeader from "../components/PublicHeader";
+import { restaurantContactEmail } from "../restaurantContact";
 import "./home-page.css";
+import "./plans.css";
 
 const plans = [
   {
@@ -25,25 +27,23 @@ const plans = [
   },
 ];
 
-const contactEmail = import.meta.env.VITE_RESTAURANT_CONTACT_EMAIL?.trim();
 export default function Plans() {
   const [selectedPlan, setSelectedPlan] = useState("I’m not sure yet");
 
   function openRequestEmail(event) {
     event.preventDefault();
-    if (!contactEmail) return;
-
     const form = new FormData(event.currentTarget);
-    const subject = `QuickBite access request — ${selectedPlan}`;
+    const plan = form.get("plan");
+    const subject = `QuickBite access request — ${plan}`;
     const body = [
-      `Restaurant: ${form.get("restaurantName")}`,
-      `City: ${form.get("city")}`,
+      `Restaurant: ${form.get("restaurantName").trim()}`,
+      `City: ${form.get("city").trim()}`,
       `Contact email: ${form.get("email")}`,
-      `Plan: ${selectedPlan}`,
+      `Plan: ${plan}`,
     ].join("\n");
 
     window.location.href =
-      `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      `mailto:${restaurantContactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
   return (
@@ -64,7 +64,7 @@ export default function Plans() {
                 <ul>
                   {features.map((feature) => <li key={feature}><Check size={17} aria-hidden="true" />{feature}</li>)}
                 </ul>
-                <a href="#request-access" onClick={() => setSelectedPlan(name)} className="qb-button qb-outline">
+                <a href="#request-access" onClick={() => setSelectedPlan(name)} className={`qb-button ${featured ? "qb-primary" : "qb-outline"}`}>
                   Request {name}
                 </a>
               </article>
@@ -76,22 +76,19 @@ export default function Plans() {
             <div>
               <h2 id="qb-request-title">Request access</h2>
               <p>Restaurant registration is by invitation.</p>
+              <p>Open a draft with your details, then send it from your email app to request an invitation.</p>
             </div>
             <form onSubmit={openRequestEmail} className="qb-request-form">
-              <label>Restaurant name<input name="restaurantName" autoComplete="organization" required /></label>
-              <label>City<input name="city" autoComplete="address-level2" required /></label>
+              <label>Restaurant name<input name="restaurantName" autoComplete="organization" pattern=".*\S.*" required /></label>
+              <label>City<input name="city" autoComplete="address-level2" pattern=".*\S.*" required /></label>
               <label>Contact email<input name="email" type="email" autoComplete="email" required /></label>
               <label>Plan
-                <select value={selectedPlan} onChange={(event) => setSelectedPlan(event.target.value)}>
+                <select name="plan" value={selectedPlan} onChange={(event) => setSelectedPlan(event.target.value)}>
                   <option>I’m not sure yet</option>
                   {plans.map(({ name }) => <option key={name}>{name}</option>)}
                 </select>
               </label>
-              {contactEmail ? (
-                <button type="submit" className="qb-button qb-primary">Open email app</button>
-              ) : (
-                <p className="qb-request-status">Access requests aren’t open yet.</p>
-              )}
+              <button type="submit" className="qb-button qb-primary">Open email draft</button>
             </form>
           </div>
         </section>
