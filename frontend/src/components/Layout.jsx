@@ -59,7 +59,7 @@ export default function Layout() {
         <nav className="flex gap-2 overflow-x-auto px-4 py-3 lg:block lg:flex-1 lg:space-y-2 lg:overflow-y-auto lg:py-6">
 
           {/* 1. EVERYONE sees the Kitchen Board */}
-          <Link to="/" className={linkStyles(isActive('/'))}>
+          <Link to="/kitchen" className={linkStyles(isActive('/kitchen'))}>
             <ChefHat size={20} />
             Live Orders
           </Link>

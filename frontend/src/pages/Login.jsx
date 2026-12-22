@@ -31,7 +31,7 @@ export default function Login() {
       } else if (user.role === 'moderator') {
         navigate('/moderator');
       } else {
-        navigate('/'); // The Kitchen board
+        navigate('/kitchen');
       }
 
     } catch (err) {

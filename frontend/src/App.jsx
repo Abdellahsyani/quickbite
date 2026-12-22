@@ -12,6 +12,7 @@ import StaffManagement from './pages/stuffManagement';
 import ModeratorDashboard from './pages/ModeratorDashboard';
 import RestaurantQRPage from './pages/RestaurantQRPage';
 import HomePage from './pages/HomePage';
+import Plans from './pages/Plans';
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
 
         {/* --- 1. PUBLIC ROUTES (Anyone can access these) --- */}
         <Route path="/" element={<HomePage />} />
+        <Route path="/plans" element={<Plans />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/track/:id" element={<TrackOrder />} />

@@ -1,0 +1,111 @@
+.qb-public .qb-kitchen-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: clamp(34rem, 44vw, 49rem);
+  place-items: center;
+  overflow: hidden;
+  padding: clamp(4rem, 8vw, 8rem) 1.25rem;
+  background: #241710;
+  color: #faf6ee;
+  text-align: center;
+}
+
+.qb-kitchen-hero .qb-kitchen-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.qb-kitchen-hero::after {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgb(18 11 7 / 45%),
+    rgb(18 11 7 / 8%)
+  );
+  content: "";
+  pointer-events: none;
+}
+
+.qb-kitchen-hero .qb-kitchen-copy {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 54rem);
+}
+
+.qb-kitchen-copy .qb-kitchen-title {
+  max-width: none;
+  margin: 0;
+  color: #faf6ee;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3.25rem, 7vw, 7rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  text-shadow: 0 2px 20px rgb(0 0 0 / 50%);
+}
+
+.qb-kitchen-title .qb-kitchen-accent {
+  display: block;
+  color: #eac283;
+}
+
+.qb-kitchen-copy .qb-kitchen-description {
+  max-width: 31rem;
+  margin: 1.4rem auto 0;
+  color: #fff7e9;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+  text-shadow: 0 2px 10px rgb(0 0 0 / 80%);
+}
+
+.qb-kitchen-copy .qb-kitchen-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.qb-kitchen-actions .qb-kitchen-demo {
+  border: 1px solid #f8ecd8;
+  background: rgb(28 17 11 / 48%);
+  color: #fff7e9;
+}
+
+.qb-kitchen-actions .qb-kitchen-demo:hover {
+  background: #fff7e9;
+  color: #241710;
+}
+
+.qb-kitchen-actions .qb-button:focus-visible {
+  outline: 2px solid #fff7e9;
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .qb-public .qb-kitchen-hero {
+    min-height: 34rem;
+    align-items: start;
+    padding-top: 4.5rem;
+  }
+
+  .qb-kitchen-hero .qb-kitchen-photo {
+    object-position: 22% center;
+  }
+
+  .qb-kitchen-hero::after {
+    background: linear-gradient(
+      180deg,
+      rgb(18 11 7 / 68%) 0%,
+      rgb(18 11 7 / 65%) 55%,
+      rgb(18 11 7 / 12%) 100%
+    );
+  }
+}

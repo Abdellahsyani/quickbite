@@ -14,7 +14,7 @@ export default function ProtectedRoute({ allowedRoles }) {
   if (allowedRoles && !allowedRoles.includes(userRole)) {
     // If a Chef tries to get into the Admin Dashboard, kick them back to the kitchen.
     if (userRole === 'staff') {
-      return <Navigate to="/" replace />;
+      return <Navigate to="/kitchen" replace />;
     }
     // Fallback for anyone else acting suspicious
     return <Navigate to="/login" replace />;
