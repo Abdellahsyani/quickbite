@@ -16,13 +16,19 @@ connectDB();
 const app = express();
 const server = http.createServer(app);
 
+const allowedOrigins = [
+  "http://10.32.131.240:5173",
+  "http://10.32.131.240:3000",
+  "https://quickbite-livid.vercel.app",
+];
+
+if (process.env.NODE_ENV !== "production") {
+  allowedOrigins.push("http://localhost:5173", "http://127.0.0.1:5173");
+}
+
 const io = new Server(server, {
   cors: {
-    origin: [
-      "http://10.32.131.240:5173",
-      "http://10.32.131.240:3000",
-      "https://quickbite-livid.vercel.app",
-    ],
+    origin: allowedOrigins,
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   },
@@ -73,11 +79,7 @@ const PORT = process.env.PORT || 3000;
 
 app.use(
   cors({
-    origin: [
-      "http://10.32.131.240:5173",
-      "http://10.32.131.240:3000",
-      "https://quickbite-livid.vercel.app",
-    ],
+    origin: allowedOrigins,
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],

@@ -1,8 +1,12 @@
 import axios from "axios";
 
+const apiBase = (
+  import.meta.env.VITE_API_URL?.trim() || "http://localhost:3000"
+).replace(/\/+$/, "");
+
 // 1. Create a custom Axios instance with backend URL
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:3000/api",
+  baseURL: apiBase.endsWith("/api") ? apiBase : `${apiBase}/api`,
 });
 
 // 2. Add the Interceptor
