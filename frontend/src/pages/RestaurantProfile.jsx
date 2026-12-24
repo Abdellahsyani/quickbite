@@ -1,10 +1,69 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight, MapPin, Star } from "lucide-react";
 import api, { menuImageURL } from "../api";
 import PublicHeader from "../components/PublicHeader";
 import RestaurantCover from "../components/RestaurantCover";
 import "./home-page.css";
+
+function SampleMenu({ path, mimeType, restaurantName }) {
+  const dialog = useRef(null);
+  const trigger = useRef(null);
+  const [showPreview, setShowPreview] = useState(false);
+  const url = menuImageURL(path);
+  const isPdf = mimeType
+    ? mimeType.split(";")[0].trim().toLowerCase() === "application/pdf"
+    : new URL(url).pathname.toLowerCase().endsWith(".pdf");
+
+  function openMenu() {
+    dialog.current.showModal();
+    setShowPreview(true);
+  }
+
+  function closeMenu() {
+    setShowPreview(false);
+    trigger.current.focus({ preventScroll: true });
+  }
+
+  return (
+    <>
+      <button
+        ref={trigger}
+        className="qb-button qb-primary"
+        type="button"
+        aria-haspopup="dialog"
+        onClick={openMenu}
+      >
+        View sample menu
+      </button>
+      <dialog
+        ref={dialog}
+        className="qb-dialog qb-menu-dialog"
+        aria-labelledby="qb-sample-menu-title"
+        onClose={closeMenu}
+      >
+        <div className="qb-dialog-head">
+          <h2 id="qb-sample-menu-title">Sample menu</h2>
+          <form method="dialog">
+            <button type="submit">Close</button>
+          </form>
+        </div>
+        {showPreview && (isPdf ? (
+          <object
+            className="qb-menu-pdf"
+            data={url}
+            type="application/pdf"
+            aria-label={`Sample menu for ${restaurantName}`}
+          >
+            <p>Your browser can’t display the PDF preview. <a href={url} download>Download the menu</a></p>
+          </object>
+        ) : (
+          <img className="qb-menu-image" src={url} alt={`Sample menu for ${restaurantName}`} />
+        ))}
+      </dialog>
+    </>
+  );
+}
 
 function ProfileContent({ restaurantId }) {
   const [result, setResult] = useState({ status: "loading" });
@@ -60,9 +119,11 @@ function ProfileContent({ restaurantId }) {
           </a>
         )}
         {restaurant.sampleMenuUrl && (
-          <a className="qb-button qb-primary" href={menuImageURL(restaurant.sampleMenuUrl)} target="_blank" rel="noreferrer">
-            View sample menu <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
+          <SampleMenu
+            path={restaurant.sampleMenuUrl}
+            mimeType={restaurant.sampleMenuMimeType}
+            restaurantName={restaurant.name}
+          />
         )}
       </div>
       {!restaurant.sampleMenuUrl && <p>No sample menu available.</p>}
@@ -96,8 +157,8 @@ export default function RestaurantProfile() {
     <div className="qb-public">
       <PublicHeader />
       <main className="qb-wrap qb-profile">
-        <Link className="qb-profile-back" to="/">
-          <ArrowLeft size={17} aria-hidden="true" /> Back to home
+        <Link className="qb-profile-back" to="/" state={{ scrollToRestaurants: true }}>
+          <ArrowLeft size={17} aria-hidden="true" /> Back to restaurants
         </Link>
         <ProfileContent key={restaurantId} restaurantId={restaurantId} />
       </main>

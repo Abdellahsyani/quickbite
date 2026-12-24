@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   ArrowDown,
   ArrowRight,
@@ -338,6 +338,15 @@ function Restaurants() {
 export default function HomePage() {
   const dialog = useRef(null);
   const video = useRef(null);
+  const { pathname, search, hash, state } = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (state?.scrollToRestaurants !== true) return;
+
+    document.getElementById("restaurants").scrollIntoView({ block: "start" });
+    navigate({ pathname, search, hash }, { replace: true, state: null });
+  }, [navigate, pathname, search, hash, state]);
 
   function openVideo() {
     dialog.current.showModal();
