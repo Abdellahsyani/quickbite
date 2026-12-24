@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { homepage } from "../controllers/homepageController";
+import { homepage } from "../controllers/homepageController.js";
 
 const router = Router();
 

@@ -39,6 +39,9 @@ model Restaurant {
   id        Int         @id @default(autoincrement())
   name      String
   address   String?
+  city      String?
+  coverImageUrl String? @map("cover_image_url")
+  sampleMenuUrl String? @map("sample_menu_url")
   phone     String?
   users     User[]
   menuItems MenuItem[]

@@ -9,6 +9,8 @@ import authRoutes from "./routes/authRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
 import menuRoutes from "./routes/menuRoutes.js";
 import orderRoutes from "./routes/orderRoutes.js";
+import homepageRoutes from "./routes/homepageRoutes.js";
+import restaurantRoutes from "./routes/restaurantRoutes.js";
 
 config();
 connectDB();
@@ -87,8 +89,11 @@ app.use(
 );
 
 app.use(express.json());
-app.use("/uploads", express.static("uploads"));
-app.use("/api/homepage", authRoutes);
+app.use("/uploads", express.static("uploads", {
+  setHeaders: (res) => res.setHeader("X-Content-Type-Options", "nosniff"),
+}));
+app.use("/api/homepage", homepageRoutes);
+app.use("/api/restaurants", restaurantRoutes);
 app.use("/api/auth", authRoutes);
 // app.use("/api/profile", userRoutes);
 app.use("/api/menu", menuRoutes);

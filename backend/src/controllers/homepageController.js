@@ -1,4 +1,5 @@
-import { prisma } from "../config/db";
+import { prisma } from "../config/db.js";
+import { newestReviewsFirst, publishedReviews } from "../services/restaurantReviews.js";
 
 export const homepage = async (_req, res) => {
   try {
@@ -9,9 +10,11 @@ export const homepage = async (_req, res) => {
           id: true,
           name: true,
           address: true,
+          city: true,
+          coverImageUrl: true,
           reviews: {
-            where: { publishedAt: { not: null }, comment: { not: null } },
-            orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+            where: { ...publishedReviews, comment: { not: null } },
+            orderBy: newestReviewsFirst,
             take: 1,
             select: { comment: true },
           },
@@ -19,7 +22,7 @@ export const homepage = async (_req, res) => {
       }),
       prisma.restaurantReview.groupBy({
         by: ["restaurantId"],
-        where: { publishedAt: { not: null } },
+        where: publishedReviews,
         _avg: { rating: true },
         _count: { _all: true },
       }),
