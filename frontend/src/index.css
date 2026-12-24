@@ -1,14 +1,57 @@
 @import "tailwindcss";
 
+:root {
+  --qb-paper: #efe9e1;
+  --qb-surface: #faf5ed;
+  --qb-soft: #f6efe7;
+  --qb-tint: #ede1ce;
+  --qb-ink: #121110;
+  --qb-dark: #1f1d1b;
+  --qb-cream: #fff7e9;
+  --qb-muted: #5a4e44;
+  --qb-subtle: #746454;
+  --qb-line: #d6cbbd;
+  --qb-line-strong: #bfb0a0;
+  --qb-burgundy: #7a2e2e;
+  --qb-burgundy-dark: #642a29;
+  --qb-gold: #c9a76a;
+  --qb-gold-hover: #dfc38d;
+  --qb-gold-dark: #805924;
+  --qb-cover-ratio: 16 / 9;
+}
+
+@theme inline {
+  --color-paper: var(--qb-paper);
+  --color-surface: var(--qb-surface);
+  --color-soft: var(--qb-soft);
+  --color-tint: var(--qb-tint);
+  --color-ink: var(--qb-ink);
+  --color-warm-dark: var(--qb-dark);
+  --color-cream: var(--qb-cream);
+  --color-muted: var(--qb-muted);
+  --color-subtle: var(--qb-subtle);
+  --color-line: var(--qb-line);
+  --color-line-strong: var(--qb-line-strong);
+  --color-burgundy: var(--qb-burgundy);
+  --color-burgundy-dark: var(--qb-burgundy-dark);
+  --color-gold: var(--qb-gold);
+  --color-gold-hover: var(--qb-gold-hover);
+  --color-gold-dark: var(--qb-gold-dark);
+}
+
 @layer base {
   body {
     min-width: 320px;
     margin: 0;
     overflow-wrap: anywhere;
+    background-color: var(--qb-paper);
+    color: var(--qb-ink);
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
   }
 
   button, a, input, select, textarea {
     -webkit-tap-highlight-color: transparent;
+    accent-color: var(--qb-burgundy);
   }
 
   button, a {
@@ -16,7 +59,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #2563eb;
+    outline: 2px solid var(--qb-burgundy);
     outline-offset: 3px;
   }
 
@@ -25,5 +68,47 @@
     input:not([type="checkbox"]):not([type="radio"]), select, textarea {
       font-size: 16px;
     }
+  }
+}
+
+@layer components {
+  .qb-button {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    padding: 0.625rem 1.0625rem;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease;
+  }
+
+  .qb-primary {
+    background: var(--qb-gold);
+    color: var(--qb-ink);
+  }
+
+  .qb-primary:hover {
+    background: var(--qb-gold-hover);
+  }
+
+  .qb-outline {
+    border-color: currentColor;
+    background: transparent;
+    color: inherit;
+  }
+
+  .qb-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
   }
 }

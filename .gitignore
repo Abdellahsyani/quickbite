@@ -34,5 +34,6 @@ ehthumbs.db
 
 # Docker / DB Volume local artifacts
 postgres_data/
+backend/uploads/restaurants/
 *.sqlite
 *.sqlite-journal

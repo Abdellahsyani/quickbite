@@ -63,20 +63,20 @@ export default function StaffManagement() {
   };
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 bg-slate-50 min-h-dvh">
+    <div className="p-4 sm:p-6 lg:p-8 bg-paper min-h-dvh">
 
       {/* Page Header */}
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Staff Management</h1>
-        <p className="text-slate-500 mt-1">Create and manage accounts for your kitchen team.</p>
+        <h1 className="text-3xl font-bold text-ink tracking-tight">Staff Management</h1>
+        <p className="text-muted mt-1">Create and manage accounts for your kitchen team.</p>
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
 
         {/* LEFT COLUMN: CREATE STAFF FORM */}
-        <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm h-fit">
-          <h2 className="font-bold text-lg text-slate-900 mb-6 flex items-center gap-2">
-            <UserPlus size={20} className="text-[#2563eb]" />
+        <div className="bg-surface p-6 rounded-2xl border border-line shadow-sm h-fit">
+          <h2 className="font-bold text-lg text-ink mb-6 flex items-center gap-2">
+            <UserPlus size={20} className="text-burgundy" />
             Add New Chef
           </h2>
 
@@ -92,60 +92,60 @@ export default function StaffManagement() {
 
           <form onSubmit={handleCreateStaff} className="space-y-4">
             <div>
-              <label className="block text-sm font-bold text-slate-700 mb-2">Full Name</label>
+              <label className="block text-sm font-bold text-muted mb-2">Full Name</label>
               <div className="relative">
-                <User className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+                <User className="absolute left-3 top-1/2 -translate-y-1/2 text-subtle" size={18} />
                 <input
                   type="text"
                   required
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-[#2563eb] transition-all font-medium text-slate-900"
+                  className="w-full pl-10 pr-4 py-2.5 bg-paper border border-line rounded-xl outline-none focus:bg-surface focus:border-burgundy transition-all font-medium text-ink"
                   placeholder="e.g. Gordon Ramsay"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-bold text-slate-700 mb-2">Email Address</label>
+              <label className="block text-sm font-bold text-muted mb-2">Email Address</label>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-subtle" size={18} />
                 <input
                   type="email"
                   required
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-[#2563eb] transition-all font-medium text-slate-900"
+                  className="w-full pl-10 pr-4 py-2.5 bg-paper border border-line rounded-xl outline-none focus:bg-surface focus:border-burgundy transition-all font-medium text-ink"
                   placeholder="chef@restaurant.com"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-bold text-slate-700 mb-2">Temporary Password</label>
+              <label className="block text-sm font-bold text-muted mb-2">Temporary Password</label>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-subtle" size={18} />
                 <input
                   type="password"
                   required
                   value={formData.password}
                   onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                  className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-[#2563eb] transition-all font-medium text-slate-900"
+                  className="w-full pl-10 pr-4 py-2.5 bg-paper border border-line rounded-xl outline-none focus:bg-surface focus:border-burgundy transition-all font-medium text-ink"
                   placeholder="kitchen123"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-bold text-slate-700 mb-2">Job Type</label>
+              <label className="block text-sm font-bold text-muted mb-2">Job Type</label>
               <div className="relative">
-                <ChefHat className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+                <ChefHat className="absolute left-3 top-1/2 -translate-y-1/2 text-subtle" size={18} />
 
                 <select
                   required
                   value={formData.position}
                   onChange={(e) => setFormData({ ...formData, position: e.target.value })}
-                  className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-[#2563eb] transition-all font-medium text-slate-900 cursor-pointer appearance-none"
+                  className="w-full pl-10 pr-4 py-2.5 bg-paper border border-line rounded-xl outline-none focus:bg-surface focus:border-burgundy transition-all font-medium text-ink cursor-pointer appearance-none"
                 >
                   <option value="" disabled>Select a position...</option>
 
@@ -172,7 +172,7 @@ export default function StaffManagement() {
 
                 {/* Optional: A small dropdown arrow on the right side so they know it's clickable */}
                 <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none">
-                  <svg className="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-4 h-4 text-subtle" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
                   </svg>
                 </div>
@@ -182,7 +182,7 @@ export default function StaffManagement() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full bg-[#2563eb] hover:bg-blue-700 text-white font-bold py-3 rounded-xl transition-all shadow-md active:scale-95 mt-2 disabled:opacity-70"
+              className="w-full bg-gold hover:bg-gold-hover text-ink font-bold py-3 rounded-xl transition-all shadow-md active:scale-95 mt-2 disabled:opacity-70"
             >
               {isLoading ? 'Creating...' : 'Create Account'}
             </button>
@@ -190,10 +190,10 @@ export default function StaffManagement() {
         </div>
 
         {/* RIGHT COLUMN: ACTIVE STAFF LIST */}
-        <div className="xl:col-span-2 bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden h-fit">
-          <div className="p-6 border-b border-slate-100">
-            <h3 className="font-bold text-lg text-slate-900 flex items-center gap-2">
-              <ChefHat size={20} className="text-slate-400" />
+        <div className="xl:col-span-2 bg-surface rounded-2xl border border-line shadow-sm overflow-hidden h-fit">
+          <div className="p-6 border-b border-line">
+            <h3 className="font-bold text-lg text-ink flex items-center gap-2">
+              <ChefHat size={20} className="text-subtle" />
               Active Kitchen Staff
             </h3>
           </div>
@@ -201,7 +201,7 @@ export default function StaffManagement() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-slate-50 text-slate-500 text-sm uppercase tracking-wider">
+                <tr className="bg-paper text-muted text-sm uppercase tracking-wider">
                   <th className="p-4 font-bold">Name</th>
                   <th className="p-4 font-bold">Email</th>
                   {/* Fixed typo: tittle -> title */}
@@ -210,13 +210,13 @@ export default function StaffManagement() {
                   <th className="p-4 font-bold text-center">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-line">
 
                 {/* 1. Filter the array to ONLY keep active staff */}
                 {staff.filter(member => member.isActive !== false).length === 0 ? (
                   <tr>
                     {/* 2. Fixed colSpan to 5 because you have 5 columns */}
-                    <td colSpan="5" className="p-8 text-center text-slate-500 font-medium">
+                    <td colSpan="5" className="p-8 text-center text-muted font-medium">
                       No active kitchen staff found.
                     </td>
                   </tr>
@@ -226,17 +226,17 @@ export default function StaffManagement() {
                   staff
                     .filter(member => member.isActive !== false)
                     .map((member) => (
-                      <tr key={member.id} className="hover:bg-slate-50 transition-colors">
-                        <td className="p-4 font-bold text-slate-900">{member.name}</td>
-                        <td className="p-4 text-slate-500">{member.email}</td>
-                        <td className="p-4 text-blue-700">{member.position}</td>
-                        <td className="p-4 text-slate-500 text-sm text-right">
+                      <tr key={member.id} className="hover:bg-paper transition-colors">
+                        <td className="p-4 font-bold text-ink">{member.name}</td>
+                        <td className="p-4 text-muted">{member.email}</td>
+                        <td className="p-4 text-burgundy">{member.position}</td>
+                        <td className="p-4 text-muted text-sm text-right">
                           {new Date(member.createdAt).toLocaleDateString()}
                         </td>
                         <td className='p-4 text-center'>
                           <button
                             onClick={() => handleRemoveStaff(member.id, member.name)}
-                            className='text-slate-400 hover:text-red-600 hover:bg-red-50 p-2 rounded-lg transition-colors'
+                            className='text-subtle hover:text-red-600 hover:bg-red-50 p-2 rounded-lg transition-colors'
                             title="Remove Staff Member"
                           >
                             <Trash2 size={20} />

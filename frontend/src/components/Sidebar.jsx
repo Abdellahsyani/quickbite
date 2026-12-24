@@ -11,7 +11,7 @@ export default function Sidebar() {
 
   // Updated to include the blue dot for the active state
   const navClass = ({ isActive }) =>
-    `flex items-center justify-between p-3 rounded-lg transition-colors group ${isActive ? 'bg-[#1e3a8a] text-white' : 'text-gray-400 hover:bg-gray-800 hover:text-white'
+    `flex items-center justify-between p-3 rounded-lg transition-colors group ${isActive ? 'bg-burgundy text-white' : 'text-cream/80 hover:bg-burgundy-dark hover:text-white'
     }`;
 
   return (
@@ -22,7 +22,7 @@ export default function Sidebar() {
         <h1 className="text-xl font-bold flex items-center gap-2">
           <span className="text-2xl">🍔</span> QuickBite
         </h1>
-        <p className="text-[10px] text-gray-500 font-bold tracking-widest mt-1">KITCHEN DISPLAY</p>
+        <p className="text-[10px] text-muted font-bold tracking-widest mt-1">KITCHEN DISPLAY</p>
       </div>
 
       {/* 2. Navigation Links */}
@@ -35,7 +35,7 @@ export default function Sidebar() {
                 <span className="font-medium">Live Orders</span>
               </div>
               {/* The little blue active dot */}
-              {isActive && <div className="w-1.5 h-1.5 rounded-full bg-blue-400"></div>}
+              {isActive && <div className="w-1.5 h-1.5 rounded-full bg-gold-hover"></div>}
             </>
           )}
         </NavLink>
@@ -46,7 +46,7 @@ export default function Sidebar() {
                 <UtensilsCrossed size={20} />
                 <span className="font-medium">Menu Catalog</span>
               </div>
-              {isActive && <div className="w-1.5 h-1.5 rounded-full bg-blue-400"></div>}
+              {isActive && <div className="w-1.5 h-1.5 rounded-full bg-gold-hover"></div>}
             </>
           )}
         </NavLink>
@@ -57,7 +57,7 @@ export default function Sidebar() {
                 <Settings size={20} />
                 <span className="font-medium">Settings</span>
               </div>
-              {isActive && <div className="w-1.5 h-1.5 rounded-full bg-blue-400"></div>}
+              {isActive && <div className="w-1.5 h-1.5 rounded-full bg-gold-hover"></div>}
             </>
           )}
         </NavLink>
@@ -74,19 +74,19 @@ export default function Sidebar() {
 
         {/* User Profile */}
         <div className="flex items-center gap-3 px-1">
-          <div className="w-9 h-9 rounded-full bg-blue-600 flex items-center justify-center font-bold text-sm">
+          <div className="w-9 h-9 rounded-full bg-burgundy flex items-center justify-center font-bold text-sm">
             AS
           </div>
           <div className="flex-1">
-            <p className="font-bold text-sm text-gray-200">Abdellah Syani</p>
-            <p className="text-gray-500 text-xs">Admin</p>
+            <p className="font-bold text-sm text-tint">Abdellah Syani</p>
+            <p className="text-muted text-xs">Admin</p>
           </div>
         </div>
 
         {/* Sign out (Updated styling to match design) */}
         <button
           onClick={handleLogout}
-          className="flex items-center gap-2 px-2 py-1 text-gray-400 hover:text-white transition-colors text-sm w-fit"
+          className="flex items-center gap-2 px-2 py-1 text-cream/80 hover:text-white transition-colors text-sm w-fit"
         >
           <LogOut size={16} />
           Sign out

@@ -42,15 +42,15 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-center items-center p-4">
-      <div className="max-w-md w-full bg-white rounded-3xl shadow-xl border border-slate-100 p-5 sm:p-8">
+    <div className="min-h-screen bg-paper flex flex-col justify-center items-center p-4">
+      <div className="max-w-md w-full bg-surface rounded-3xl shadow-xl border border-line p-5 sm:p-8">
 
-        <div className="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center mb-6 shadow-inner">
-          <Lock size={32} className="text-blue-600" />
+        <div className="w-16 h-16 bg-tint rounded-2xl flex items-center justify-center mb-6 shadow-inner">
+          <Lock size={32} className="text-burgundy" />
         </div>
 
-        <h2 className="text-3xl font-bold text-slate-900 mb-2">Staff Portal</h2>
-        <p className="text-slate-500 font-medium mb-8">Sign in to access your dashboard.</p>
+        <h2 className="text-3xl font-bold text-ink mb-2">Staff Portal</h2>
+        <p className="text-muted font-medium mb-8">Sign in to access your dashboard.</p>
 
         {error && (
           <div className="mb-6 p-4 bg-red-50 text-red-600 rounded-xl text-sm font-bold border border-red-100">
@@ -61,30 +61,30 @@ export default function Login() {
         {/* The onSubmit MUST point to handleLogin */}
         <form onSubmit={handleLogin} className="space-y-5">
           <div>
-            <label className="block text-sm font-bold text-slate-700 mb-2">Email Address</label>
+            <label className="block text-sm font-bold text-muted mb-2">Email Address</label>
             <div className="relative">
-              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={20} />
+              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-subtle" size={20} />
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all font-medium text-slate-900"
+                className="w-full pl-12 pr-4 py-3 bg-paper border border-line rounded-xl outline-none focus:bg-surface focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 transition-all font-medium text-ink"
                 placeholder="admin@restaurant.com"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-bold text-slate-700 mb-2">Password</label>
+            <label className="block text-sm font-bold text-muted mb-2">Password</label>
             <div className="relative">
-              <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={20} />
+              <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-subtle" size={20} />
               <input
                 type="password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all font-medium text-slate-900"
+                className="w-full pl-12 pr-4 py-3 bg-paper border border-line rounded-xl outline-none focus:bg-surface focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 transition-all font-medium text-ink"
                 placeholder="••••••••"
               />
             </div>
@@ -92,7 +92,7 @@ export default function Login() {
 
           <button
             type="submit"
-            className="w-full bg-[#2563eb] hover:bg-blue-700 text-white font-bold py-3.5 rounded-xl transition-all shadow-md active:scale-95 flex items-center justify-center gap-2 mt-2"
+            className="w-full bg-gold hover:bg-gold-hover text-ink font-bold py-3.5 rounded-xl transition-all shadow-md active:scale-95 flex items-center justify-center gap-2 mt-2"
           >
             Sign In <ArrowRight size={18} />
           </button>

@@ -7,11 +7,11 @@ import {
   Play,
   Search,
   Star,
-  Utensils,
   X,
 } from "lucide-react";
-import api, { menuImageURL } from "../api";
+import api from "../api";
 import PublicHeader from "../components/PublicHeader";
+import RestaurantCover from "../components/RestaurantCover";
 import "./home-page.css";
 import "./kitchen-hero.css";
 
@@ -242,8 +242,8 @@ function Restaurants() {
   }, []);
 
   const query = search.trim().toLowerCase();
-  const restaurants = directory.items.filter(({ name, address }) =>
-    `${name} ${address ?? ""}`.toLowerCase().includes(query),
+  const restaurants = directory.items.filter(({ name, address, city }) =>
+    `${name} ${address ?? ""} ${city ?? ""}`.toLowerCase().includes(query),
   );
 
   return (
@@ -290,26 +290,15 @@ function Restaurants() {
           <div className="qb-restaurant-grid">
             {restaurants.map((restaurant) => (
               <article className="qb-restaurant" key={restaurant.id}>
-                {restaurant.coverImageUrl ? (
-                  <img
-                    className="qb-cover"
-                    src={menuImageURL(restaurant.coverImageUrl)}
-                    alt=""
-                    loading="lazy"
-                  />
-                ) : (
-                  <div className="qb-cover qb-placeholder" aria-hidden="true">
-                    <Utensils size={32} />
-                  </div>
-                )}
+                <RestaurantCover url={restaurant.coverImageUrl} loading="lazy" />
 
                 <div className="qb-restaurant-body">
                   <h3>{restaurant.name}</h3>
 
-                  {restaurant.address && (
+                  {(restaurant.address || restaurant.city) && (
                     <p className="qb-card-detail">
                       <MapPin size={16} aria-hidden="true" />
-                      {restaurant.address}
+                      {[restaurant.address, restaurant.city].filter(Boolean).join(", ")}
                     </p>
                   )}
 
@@ -331,10 +320,10 @@ function Restaurants() {
 
                   <Link
                     className="qb-menu-link"
-                    to={`/order/${restaurant.id}`}
-                    aria-label={`View menu for ${restaurant.name}`}
+                    to={`/restaurants/${restaurant.id}`}
+                    aria-label={`View details for ${restaurant.name}`}
                   >
-                    View menu <ArrowRight size={17} aria-hidden="true" />
+                    View details <ArrowRight size={17} aria-hidden="true" />
                   </Link>
                 </div>
               </article>

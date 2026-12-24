@@ -64,21 +64,21 @@ export default function RestaurantQRPage() {
   };
 
   return (
-    <div className="min-h-full bg-slate-50 px-4 py-6 sm:px-8 sm:py-10">
+    <div className="min-h-full bg-paper px-4 py-6 sm:px-8 sm:py-10">
       <div className="mx-auto max-w-lg">
         <Link
           to="/AdminDashboard"
-          className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition-colors hover:text-blue-600"
+          className="inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-burgundy"
         >
           <ArrowLeft size={18} />
           Back to dashboard
         </Link>
 
         <div className="mb-8 mt-8">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-bold tracking-tight text-ink">
             Your menu QR code
           </h1>
-          <p className="mt-2 text-sm text-slate-500">
+          <p className="mt-2 text-sm text-muted">
             Give customers an easy way to discover your menu.
           </p>
         </div>
@@ -91,42 +91,42 @@ export default function RestaurantQRPage() {
             {error}
           </p>
         ) : !restaurant ? (
-          <p role="status" className="py-12 text-center text-slate-500">
+          <p role="status" className="py-12 text-center text-muted">
             Loading your restaurant…
           </p>
         ) : (
-          <section ref={cardRef} className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-            <div className="h-2 bg-blue-600" />
+          <section ref={cardRef} className="overflow-hidden rounded-3xl border border-line bg-surface shadow-sm">
+            <div className="h-2 bg-burgundy" />
 
             <div className="px-6 py-10 text-center sm:px-10">
-              <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+              <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-tint text-burgundy">
                 <UtensilsCrossed size={26} aria-hidden="true" />
               </div>
 
-              <p className="text-xs font-semibold uppercase tracking-widest text-blue-600">
+              <p className="text-xs font-semibold uppercase tracking-widest text-burgundy">
                 Welcome to
               </p>
 
-              <h2 className="mt-3 break-words text-3xl font-bold tracking-tight text-slate-900">
+              <h2 className="mt-3 break-words text-3xl font-bold tracking-tight text-ink">
                 {restaurant.name}
               </h2>
 
-              <div className="mx-auto my-8 w-fit max-w-full rounded-2xl border border-slate-100 bg-white p-3 shadow-sm">
+              <div className="mx-auto my-8 w-fit max-w-full rounded-2xl border border-line bg-white p-3 shadow-sm">
                 <RestaurantQRCode restaurantId={restaurant.id} />
               </div>
 
-              <h3 className="text-lg font-semibold text-slate-900">
+              <h3 className="text-lg font-semibold text-ink">
                 Scan to view our menu
               </h3>
 
-              <p className="mx-auto mt-2 max-w-xs text-sm leading-6 text-slate-500">
+              <p className="mx-auto mt-2 max-w-xs text-sm leading-6 text-muted">
                 Open your phone’s camera, scan the code, and choose
                 something delicious.
               </p>
             </div>
 
-            <div className="border-t border-slate-100 bg-slate-50 px-6 py-4 text-center">
-              <p className="text-xs font-medium text-slate-400">
+            <div className="border-t border-line bg-paper px-6 py-4 text-center">
+              <p className="text-xs font-medium text-subtle">
                 Powered by QuickBite
               </p>
             </div>
@@ -138,7 +138,7 @@ export default function RestaurantQRPage() {
               type="button"
               onClick={downloadCard}
               disabled={downloading}
-              className="w-full rounded-xl bg-blue-600 px-5 py-3 font-semibold text-white transition-colors hover:bg-blue-700 disabled:cursor-wait disabled:opacity-60"
+              className="w-full rounded-xl bg-gold px-5 py-3 font-semibold text-ink transition-colors hover:bg-gold-hover disabled:cursor-wait disabled:opacity-60"
             >
               {downloading ? "Preparing image…" : "Download QR card"}
             </button>

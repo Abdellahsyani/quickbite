@@ -28,6 +28,7 @@ export default function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/track/:id" element={<TrackOrder />} />
         <Route path="/order/:restaurantId" element={<CustomerOrder />} />
+        <Route path="/restaurants/:restaurantId" element={<RestaurantProfile />} />
 
         <Route element={<ProtectedRoute allowedRoles={['moderator']} />}>
           <Route path="moderator" element={<ModeratorDashboard />} />

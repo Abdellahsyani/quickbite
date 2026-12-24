@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { DollarSign, ShoppingBag, TrendingUp, Clock, Utensils, ArrowUpRight } from 'lucide-react';
 import api from '../api';
-import RestaurantQRCode from "../components/RestaurantQRCode";
 import { Link } from 'react-router-dom';
 
 export default function AdminDashboard() {
@@ -49,26 +48,26 @@ export default function AdminDashboard() {
     .slice(0, 5); // Top 5 items
 
   if (loading) {
-    return <div className="h-screen flex items-center justify-center bg-slate-50 text-slate-500">Loading analytics...</div>;
+    return <div className="h-screen flex items-center justify-center bg-paper text-muted">Loading analytics...</div>;
   }
 
   return (
-    <div className="min-h-dvh bg-slate-50 p-4 sm:p-6 lg:p-8">
+    <div className="min-h-dvh bg-paper p-4 sm:p-6 lg:p-8">
 
       {/* Header */}
       <header className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-3xl font-bold tracking-tight text-ink">
             Analytics Overview
           </h1>
-          <p className="mt-1 text-slate-500">
+          <p className="mt-1 text-muted">
             Track your restaurant's performance and sales.
           </p>
         </div>
 
         <Link
           to="/restaurant-qr"
-          className="inline-flex shrink-0 items-center justify-center rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700"
+          className="inline-flex shrink-0 items-center justify-center rounded-lg bg-gold px-5 py-3 font-semibold text-ink hover:bg-gold-hover"
         >
           Generate restaurant QR
         </Link>
@@ -77,11 +76,11 @@ export default function AdminDashboard() {
       {/* Top Metrics Row */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
 
-        <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+        <div className="bg-surface p-6 rounded-2xl border border-line shadow-sm">
           <div className="flex justify-between items-start">
             <div>
-              <p className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-1">Total Revenue</p>
-              <h2 className="text-3xl font-bold text-slate-900">${totalRevenue.toFixed(2)}</h2>
+              <p className="text-sm font-bold text-subtle uppercase tracking-wider mb-1">Total Revenue</p>
+              <h2 className="text-3xl font-bold text-ink">${totalRevenue.toFixed(2)}</h2>
             </div>
             <div className="p-3 bg-emerald-50 text-emerald-600 rounded-xl">
               <DollarSign size={24} />
@@ -89,35 +88,35 @@ export default function AdminDashboard() {
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+        <div className="bg-surface p-6 rounded-2xl border border-line shadow-sm">
           <div className="flex justify-between items-start">
             <div>
-              <p className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-1">Completed Orders</p>
-              <h2 className="text-3xl font-bold text-slate-900">{completedOrders.length}</h2>
+              <p className="text-sm font-bold text-subtle uppercase tracking-wider mb-1">Completed Orders</p>
+              <h2 className="text-3xl font-bold text-ink">{completedOrders.length}</h2>
             </div>
-            <div className="p-3 bg-blue-50 text-blue-600 rounded-xl">
+            <div className="p-3 bg-tint text-burgundy rounded-xl">
               <ShoppingBag size={24} />
             </div>
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+        <div className="bg-surface p-6 rounded-2xl border border-line shadow-sm">
           <div className="flex justify-between items-start">
             <div>
-              <p className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-1">Avg Order Value</p>
-              <h2 className="text-3xl font-bold text-slate-900">${averageOrderValue.toFixed(2)}</h2>
+              <p className="text-sm font-bold text-subtle uppercase tracking-wider mb-1">Avg Order Value</p>
+              <h2 className="text-3xl font-bold text-ink">${averageOrderValue.toFixed(2)}</h2>
             </div>
-            <div className="p-3 bg-purple-50 text-purple-600 rounded-xl">
+            <div className="p-3 bg-tint text-burgundy rounded-xl">
               <TrendingUp size={24} />
             </div>
           </div>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+        <div className="bg-surface p-6 rounded-2xl border border-line shadow-sm">
           <div className="flex justify-between items-start">
             <div>
-              <p className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-1">Active Kitchen</p>
-              <h2 className="text-3xl font-bold text-slate-900">{pendingOrders.length}</h2>
+              <p className="text-sm font-bold text-subtle uppercase tracking-wider mb-1">Active Kitchen</p>
+              <h2 className="text-3xl font-bold text-ink">{pendingOrders.length}</h2>
             </div>
             <div className="p-3 bg-orange-50 text-orange-600 rounded-xl">
               <Clock size={24} />
@@ -131,16 +130,16 @@ export default function AdminDashboard() {
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
 
         {/* Recent Transactions Table */}
-        <div className="xl:col-span-2 bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden flex flex-col">
-          <div className="p-4 sm:p-6 border-b border-slate-100 flex flex-wrap gap-3 justify-between items-center">
-            <h3 className="font-bold text-lg text-slate-900">Recent Transactions</h3>
-            <button className="text-sm font-medium text-blue-600 hover:text-blue-800">View All</button>
+        <div className="xl:col-span-2 bg-surface rounded-2xl border border-line shadow-sm overflow-hidden flex flex-col">
+          <div className="p-4 sm:p-6 border-b border-line flex flex-wrap gap-3 justify-between items-center">
+            <h3 className="font-bold text-lg text-ink">Recent Transactions</h3>
+            <button className="text-sm font-medium text-burgundy hover:text-burgundy-dark">View All</button>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-slate-50 text-slate-500 text-sm uppercase tracking-wider">
+                <tr className="bg-paper text-muted text-sm uppercase tracking-wider">
                   <th className="p-4 font-bold">Order ID</th>
                   <th className="p-4 font-bold">Time</th>
                   <th className="p-4 font-bold">Table</th>
@@ -148,14 +147,14 @@ export default function AdminDashboard() {
                   <th className="p-4 font-bold text-right">Amount</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-line">
                 {orders.slice(0, 7).map(order => (
-                  <tr key={order.id} className="hover:bg-slate-50/50 transition-colors">
-                    <td className="p-4 font-bold text-slate-900">#{order.id}</td>
-                    <td className="p-4 text-slate-500 text-sm">
+                  <tr key={order.id} className="hover:bg-paper/50 transition-colors">
+                    <td className="p-4 font-bold text-ink">#{order.id}</td>
+                    <td className="p-4 text-muted text-sm">
                       {new Date(order.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                     </td>
-                    <td className="p-4 text-slate-700 font-medium">{order.table}</td>
+                    <td className="p-4 text-muted font-medium">{order.table}</td>
                     <td className="p-4">
                       <span className={`px-2.5 py-1 rounded-full text-xs font-bold ${order.status === 'COMPLETED' ? 'bg-emerald-50 text-emerald-700' :
                         order.status === 'CANCELLED' ? 'bg-red-50 text-red-700' : 'bg-orange-50 text-orange-700'
@@ -163,7 +162,7 @@ export default function AdminDashboard() {
                         {order.status}
                       </span>
                     </td>
-                    <td className="p-4 font-bold text-slate-900 text-right">
+                    <td className="p-4 font-bold text-ink text-right">
                       ${Number(order.totalPrice).toFixed(2)}
                     </td>
                   </tr>
@@ -174,26 +173,26 @@ export default function AdminDashboard() {
         </div>
 
         {/* Top Selling Items */}
-        <div className="bg-white rounded-2xl border border-slate-100 shadow-sm flex flex-col">
-          <div className="p-6 border-b border-slate-100">
-            <h3 className="font-bold text-lg text-slate-900 flex items-center gap-2">
-              <Utensils size={20} className="text-slate-400" /> Top Selling Items
+        <div className="bg-surface rounded-2xl border border-line shadow-sm flex flex-col">
+          <div className="p-6 border-b border-line">
+            <h3 className="font-bold text-lg text-ink flex items-center gap-2">
+              <Utensils size={20} className="text-subtle" /> Top Selling Items
             </h3>
           </div>
 
           <div className="p-6 flex-1 flex flex-col gap-5">
             {topItems.length === 0 ? (
-              <p className="text-slate-500 text-center py-10">No completed orders yet.</p>
+              <p className="text-muted text-center py-10">No completed orders yet.</p>
             ) : (
               topItems.map((item, index) => (
                 <div key={index} className="flex items-center justify-between group">
                   <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center font-bold text-slate-500">
+                    <div className="w-10 h-10 rounded-full bg-soft flex items-center justify-center font-bold text-muted">
                       #{index + 1}
                     </div>
                     <div>
-                      <h4 className="font-bold text-slate-900 group-hover:text-blue-600 transition-colors">{item.name}</h4>
-                      <p className="text-sm text-slate-500">{item.quantity} orders</p>
+                      <h4 className="font-bold text-ink group-hover:text-burgundy transition-colors">{item.name}</h4>
+                      <p className="text-sm text-muted">{item.quantity} orders</p>
                     </div>
                   </div>
                   <div className="text-emerald-600 font-bold flex items-center gap-1">

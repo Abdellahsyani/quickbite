@@ -15,17 +15,17 @@ export default function Register() {
   // 1. IF NO TOKEN: Hide the form, show the SaaS sales landing page
   if (!token) {
     return (
-      <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-4">
-        <div className="bg-white p-5 sm:p-10 rounded-3xl shadow-xl border border-slate-100 max-w-lg text-center">
-          <div className="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center mx-auto mb-6">
-            <Store size={32} className="text-blue-600" />
+      <div className="min-h-screen bg-paper flex flex-col items-center justify-center p-4">
+        <div className="bg-surface p-5 sm:p-10 rounded-3xl shadow-xl border border-line max-w-lg text-center">
+          <div className="w-16 h-16 bg-tint rounded-2xl flex items-center justify-center mx-auto mb-6">
+            <Store size={32} className="text-burgundy" />
           </div>
-          <h1 className="text-3xl font-bold text-slate-900 mb-4">QuickBite POS</h1>
-          <p className="text-slate-500 mb-8 font-medium leading-relaxed">
+          <h1 className="text-3xl font-bold text-ink mb-4">QuickBite POS</h1>
+          <p className="text-muted mb-8 font-medium leading-relaxed">
             QuickBite is an invite-only restaurant management platform.
             If you are a restaurant owner looking to upgrade your operations, contact our sales team to purchase a license.
           </p>
-          <a href={`mailto:${restaurantContactEmail}`} className="inline-block bg-blue-600 hover:bg-blue-700 text-white px-8 py-3.5 rounded-xl font-bold transition-all shadow-md active:scale-95">
+          <a href={`mailto:${restaurantContactEmail}`} className="inline-block bg-gold hover:bg-gold-hover text-ink px-8 py-3.5 rounded-xl font-bold transition-all shadow-md active:scale-95">
             Contact Sales Team
           </a>
         </div>
@@ -47,11 +47,11 @@ export default function Register() {
 
   // 3. IF TOKEN IS PRESENT: Show the registration form
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-center items-center p-4">
-      <div className="max-w-md w-full bg-white rounded-3xl shadow-xl border border-slate-100 p-5 sm:p-8">
+    <div className="min-h-screen bg-paper flex flex-col justify-center items-center p-4">
+      <div className="max-w-md w-full bg-surface rounded-3xl shadow-xl border border-line p-5 sm:p-8">
 
-        <h2 className="text-3xl font-bold text-slate-900 mb-2">Setup Account</h2>
-        <p className="text-slate-500 font-medium mb-8">Welcome to QuickBite. Enter your details to claim your admin account.</p>
+        <h2 className="text-3xl font-bold text-ink mb-2">Setup Account</h2>
+        <p className="text-muted font-medium mb-8">Welcome to QuickBite. Enter your details to claim your admin account.</p>
 
         {error && (
           <div className="mb-6 p-4 bg-red-50 text-red-600 rounded-xl text-sm font-bold border border-red-100">
@@ -61,95 +61,95 @@ export default function Register() {
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <label className="block text-sm font-bold text-slate-700 mb-2">Owner Name</label>
+            <label className="block text-sm font-bold text-muted mb-2">Owner Name</label>
             <div className="relative">
-              <User className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={20} />
+              <User className="absolute left-4 top-1/2 -translate-y-1/2 text-subtle" size={20} />
               <input
                 type="text"
                 required
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-blue-500 transition-all font-medium text-slate-900"
+                className="w-full pl-12 pr-4 py-3 bg-paper border border-line rounded-xl outline-none focus:bg-surface focus:border-burgundy transition-all font-medium text-ink"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="restaurantName" className="block text-sm font-bold text-slate-700 mb-2">Restaurant Name</label>
+            <label htmlFor="restaurantName" className="block text-sm font-bold text-muted mb-2">Restaurant Name</label>
             <div className="relative">
-              <Store className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={20} />
+              <Store className="absolute left-4 top-1/2 -translate-y-1/2 text-subtle" size={20} />
               <input
                 id="restaurantName"
                 type="text"
                 required
                 value={formData.restaurantName}
                 onChange={(e) => setFormData({ ...formData, restaurantName: e.target.value })}
-                className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-blue-500 transition-all font-medium text-slate-900"
+                className="w-full pl-12 pr-4 py-3 bg-paper border border-line rounded-xl outline-none focus:bg-surface focus:border-burgundy transition-all font-medium text-ink"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="restaurantAddress" className="block text-sm font-bold text-slate-700 mb-2">Restaurant Address</label>
+            <label htmlFor="restaurantAddress" className="block text-sm font-bold text-muted mb-2">Restaurant Address</label>
             <div className="relative">
-              <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={20} />
+              <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-subtle" size={20} />
               <input
                 id="restaurantAddress"
                 type="text"
                 required
                 value={formData.restaurantAddress}
                 onChange={(e) => setFormData({ ...formData, restaurantAddress: e.target.value })}
-                className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-blue-500 transition-all font-medium text-slate-900"
+                className="w-full pl-12 pr-4 py-3 bg-paper border border-line rounded-xl outline-none focus:bg-surface focus:border-burgundy transition-all font-medium text-ink"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="restaurantPhone" className="block text-sm font-bold text-slate-700 mb-2">Restaurant Phone</label>
+            <label htmlFor="restaurantPhone" className="block text-sm font-bold text-muted mb-2">Restaurant Phone</label>
             <div className="relative">
-              <Phone className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={20} />
+              <Phone className="absolute left-4 top-1/2 -translate-y-1/2 text-subtle" size={20} />
               <input
                 id="restaurantPhone"
                 type="tel"
                 required
                 value={formData.restaurantPhone}
                 onChange={(e) => setFormData({ ...formData, restaurantPhone: e.target.value })}
-                className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-blue-500 transition-all font-medium text-slate-900"
+                className="w-full pl-12 pr-4 py-3 bg-paper border border-line rounded-xl outline-none focus:bg-surface focus:border-burgundy transition-all font-medium text-ink"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-bold text-slate-700 mb-2">Email Address</label>
+            <label className="block text-sm font-bold text-muted mb-2">Email Address</label>
             <div className="relative">
-              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={20} />
+              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-subtle" size={20} />
               <input
                 type="email"
                 required
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-blue-500 transition-all font-medium text-slate-900"
+                className="w-full pl-12 pr-4 py-3 bg-paper border border-line rounded-xl outline-none focus:bg-surface focus:border-burgundy transition-all font-medium text-ink"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-bold text-slate-700 mb-2">Password</label>
+            <label className="block text-sm font-bold text-muted mb-2">Password</label>
             <div className="relative">
-              <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={20} />
+              <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-subtle" size={20} />
               <input
                 type="password"
                 required
                 value={formData.password}
                 onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-blue-500 transition-all font-medium text-slate-900"
+                className="w-full pl-12 pr-4 py-3 bg-paper border border-line rounded-xl outline-none focus:bg-surface focus:border-burgundy transition-all font-medium text-ink"
               />
             </div>
           </div>
 
           <button
             type="submit"
-            className="w-full bg-[#2563eb] hover:bg-blue-700 text-white font-bold py-3.5 rounded-xl transition-all shadow-md active:scale-95 flex items-center justify-center gap-2 mt-2"
+            className="w-full bg-gold hover:bg-gold-hover text-ink font-bold py-3.5 rounded-xl transition-all shadow-md active:scale-95 flex items-center justify-center gap-2 mt-2"
           >
             Create Admin Account <ArrowRight size={18} />
           </button>

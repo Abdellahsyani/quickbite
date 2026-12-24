@@ -24,26 +24,26 @@ export default function OrderCard({ order, onMove, onClear }) {
   const isLate = order.status !== 'COMPLETED' && elapsedMinutes >= 10;
 
   return (
-    <div className="bg-white rounded-2xl shadow-[0_2px_12px_-4px_rgba(0,0,0,0.05)] border border-gray-100 p-5 flex flex-col">
+    <div className="bg-surface rounded-2xl shadow-[0_2px_12px_-4px_rgba(0,0,0,0.05)] border border-line p-5 flex flex-col">
 
       {/* 1. Header (Exactly matching the image) */}
-      <div className="flex flex-wrap gap-3 justify-between items-center pb-4 border-b border-gray-100">
+      <div className="flex flex-wrap gap-3 justify-between items-center pb-4 border-b border-line">
         <div className="flex items-center gap-3">
-          <span className="font-bold text-gray-900 text-base">#{order.id}</span>
-          <span className="px-3 py-1 bg-slate-50 border border-slate-200 text-slate-500 font-medium text-xs rounded-full">
+          <span className="font-bold text-ink text-base">#{order.id}</span>
+          <span className="px-3 py-1 bg-paper border border-line text-muted font-medium text-xs rounded-full">
             {order.table}
           </span>
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="text-slate-400 font-medium text-sm flex items-center gap-1.5">
+          <span className="text-subtle font-medium text-sm flex items-center gap-1.5">
             <Clock size={14} /> {timeStr}
           </span>
           <span className={`px-2.5 py-1 rounded-full font-bold text-xs transition-colors ${order.status === 'COMPLETED'
             ? 'text-emerald-700 bg-emerald-50'
             : isLate
               ? 'text-red-600 bg-red-50 animate-pulse'
-              : 'text-orange-500 bg-orange-50'
+              : 'text-orange-800 bg-orange-50'
             }`}>
             {order.status === 'COMPLETED' ? 'Done' : `${elapsedMinutes} min`}
           </span>
@@ -57,15 +57,15 @@ export default function OrderCard({ order, onMove, onClear }) {
             {/* The 'peer' class allows the text to react when this is checked! */}
             <input
               type="checkbox"
-              className="peer mt-0.5 w-4 h-4 rounded border-gray-300 text-emerald-500 focus:ring-emerald-500 accent-emerald-500 cursor-pointer"
+              className="peer mt-0.5 w-4 h-4 rounded border-line-strong text-emerald-500 focus:ring-emerald-500 accent-emerald-500 cursor-pointer"
             />
             <div className="flex flex-col">
               {/* peer-checked styles apply the line-through when the box is clicked */}
-              <span className="text-[15px] font-medium text-slate-700 peer-checked:line-through peer-checked:text-slate-300 transition-all">
+              <span className="text-[15px] font-medium text-muted peer-checked:line-through peer-checked:text-subtle transition-all">
                 {item.quantity}&times; {item.menuItem?.name || 'Unknown Item'}
               </span>
               {item.notes && (
-                <span className="text-xs text-red-400 font-medium mt-0.5 peer-checked:opacity-40 transition-opacity">
+                <span className="text-xs text-red-700 font-medium mt-0.5 peer-checked:opacity-40 transition-opacity">
                   Note: {item.notes}
                 </span>
               )}
@@ -76,8 +76,8 @@ export default function OrderCard({ order, onMove, onClear }) {
 
       {/* 3. Total Price */}
       <div className="flex justify-between items-center mt-1 mb-4">
-        <span className="text-xs font-bold text-slate-400 tracking-widest uppercase">Total</span>
-        <span className="font-bold text-gray-900 text-base">${Number(order.totalPrice).toFixed(2)}</span>
+        <span className="text-xs font-bold text-subtle tracking-widest uppercase">Total</span>
+        <span className="font-bold text-ink text-base">${Number(order.totalPrice).toFixed(2)}</span>
       </div>
 
       {/* 4. Action Buttons (Styled explicitly like the image) */}
@@ -86,7 +86,7 @@ export default function OrderCard({ order, onMove, onClear }) {
           <>
             <button
               onClick={() => onMove(order.id, 'PREPARING')}
-              className="flex-1 bg-[#2563eb] hover:bg-blue-700 text-white font-medium py-2.5 rounded-lg text-sm transition-colors active:scale-[0.98]"
+              className="flex-1 bg-gold hover:bg-gold-hover text-ink font-medium py-2.5 rounded-lg text-sm transition-colors active:scale-[0.98]"
             >
               Start Preparing
             </button>
@@ -96,7 +96,7 @@ export default function OrderCard({ order, onMove, onClear }) {
         {order.status === 'PREPARING' && (
           <button
             onClick={() => onMove(order.id, 'COMPLETED')}
-            className="w-full bg-[#059669] hover:bg-emerald-700 text-white font-medium py-2.5 rounded-lg text-sm transition-colors active:scale-[0.98]"
+            className="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-medium py-2.5 rounded-lg text-sm transition-colors active:scale-[0.98]"
           >
             Mark Ready
           </button>
@@ -105,7 +105,7 @@ export default function OrderCard({ order, onMove, onClear }) {
         {order.status === 'COMPLETED' && (
           <button
             onClick={() => onClear(order.id)}
-            className="w-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-medium py-2.5 rounded-lg text-sm transition-colors active:scale-[0.98]"
+            className="w-full bg-soft hover:bg-tint text-muted font-medium py-2.5 rounded-lg text-sm transition-colors active:scale-[0.98]"
           >
             Clear from Screen
           </button>

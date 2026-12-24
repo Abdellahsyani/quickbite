@@ -138,14 +138,14 @@ export default function TrackOrder() {
     'Check with the restaurant for more information.';
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-8 sm:py-12">
+    <main className="min-h-screen bg-paper px-4 py-8 sm:py-12">
       <div className="mx-auto max-w-xl">
         {/* Brand */}
         <header className="mb-8 flex items-center justify-center gap-2">
-          <span className="rounded-xl bg-blue-600 p-2 text-white">
+          <span className="rounded-xl bg-burgundy p-2 text-white">
             <UtensilsCrossed size={20} />
           </span>
-          <span className="text-xl font-bold tracking-tight text-slate-900">
+          <span className="text-xl font-bold tracking-tight text-ink">
             QuickBite
           </span>
         </header>
@@ -154,16 +154,16 @@ export default function TrackOrder() {
         {loading && (
           <div
             role="status"
-            className="rounded-3xl border border-slate-200 bg-white p-12 text-center"
+            className="rounded-3xl border border-line bg-surface p-12 text-center"
           >
             <Loader2
               size={32}
-              className="mx-auto mb-4 animate-spin text-blue-600"
+              className="mx-auto mb-4 animate-spin text-burgundy"
             />
-            <h1 className="text-lg font-semibold text-slate-900">
+            <h1 className="text-lg font-semibold text-ink">
               Finding your order
             </h1>
-            <p className="mt-2 text-sm text-slate-500">
+            <p className="mt-2 text-sm text-muted">
               Checking the latest update from the kitchen…
             </p>
           </div>
@@ -202,15 +202,15 @@ export default function TrackOrder() {
         )}
 
         {order && (
-          <article className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+          <article className="overflow-hidden rounded-3xl border border-line bg-surface shadow-sm">
             {/* Current status */}
-            <section className="border-b border-slate-100 px-6 py-8 text-center sm:px-8">
+            <section className="border-b border-line px-6 py-8 text-center sm:px-8">
               <div
                 className={`mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full ${cancelled
                     ? 'bg-red-50 text-red-600'
                     : completed
                       ? 'bg-emerald-50 text-emerald-600'
-                      : 'bg-blue-50 text-blue-600'
+                      : 'bg-tint text-burgundy'
                   }`}
               >
                 {cancelled ? (
@@ -222,20 +222,20 @@ export default function TrackOrder() {
                 )}
               </div>
 
-              <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-slate-500">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-muted">
                 Order #{order.id}
               </p>
 
               <div role="status" aria-live="polite">
-                <h1 className="text-2xl font-bold text-slate-900">
+                <h1 className="text-2xl font-bold text-ink">
                   {headline}
                 </h1>
-                <p className="mt-2 text-sm leading-relaxed text-slate-500">
+                <p className="mt-2 text-sm leading-relaxed text-muted">
                   {description}
                 </p>
               </div>
 
-              <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-slate-100 px-4 py-2 text-sm font-medium text-slate-700">
+              <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-soft px-4 py-2 text-sm font-medium text-muted">
                 <UtensilsCrossed size={15} />
                 {order.table}
               </span>
@@ -245,7 +245,7 @@ export default function TrackOrder() {
             {!cancelled && (
               <section
                 aria-label="Order progress"
-                className="border-b border-slate-100 px-6 py-7 sm:px-8"
+                className="border-b border-line px-6 py-7 sm:px-8"
               >
                 <ol>
                   {steps.map((step, index) => {
@@ -263,16 +263,16 @@ export default function TrackOrder() {
                           <span
                             aria-hidden="true"
                             className={`absolute left-[19px] top-11 h-[calc(100%-2.75rem)] w-0.5 ${currentStep > index
-                                ? 'bg-blue-600'
-                                : 'bg-slate-200'
+                                ? 'bg-burgundy'
+                                : 'bg-tint'
                               }`}
                           />
                         )}
 
                         <span
                           className={`relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${reached
-                              ? 'bg-blue-600 text-white'
-                              : 'bg-slate-100 text-slate-400'
+                              ? 'bg-burgundy text-white'
+                              : 'bg-soft text-subtle'
                             }`}
                         >
                           {currentStep > index ? (
@@ -284,12 +284,12 @@ export default function TrackOrder() {
 
                         <div className="pt-0.5">
                           <p
-                            className={`text-sm font-semibold ${reached ? 'text-slate-900' : 'text-slate-400'
+                            className={`text-sm font-semibold ${reached ? 'text-ink' : 'text-subtle'
                               }`}
                           >
                             {step.title}
                           </p>
-                          <p className="mt-1 text-xs leading-relaxed text-slate-500">
+                          <p className="mt-1 text-xs leading-relaxed text-muted">
                             {step.description}
                           </p>
                         </div>
@@ -302,28 +302,28 @@ export default function TrackOrder() {
 
             {/* Receipt */}
             <section className="px-6 py-7 sm:px-8">
-              <h2 className="mb-5 text-sm font-bold text-slate-900">
+              <h2 className="mb-5 text-sm font-bold text-ink">
                 Your order
               </h2>
 
               <ul className="space-y-4">
                 {order.items.map((item, index) => (
                   <li key={index} className="flex items-center gap-3">
-                    <span className="flex h-8 min-w-8 items-center justify-center rounded-lg bg-slate-100 px-2 text-xs font-bold text-slate-700">
+                    <span className="flex h-8 min-w-8 items-center justify-center rounded-lg bg-soft px-2 text-xs font-bold text-muted">
                       {item.quantity}×
                     </span>
-                    <span className="text-sm text-slate-700">
+                    <span className="text-sm text-muted">
                       {item.menuItem?.name || 'Menu item'}
                     </span>
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-6 flex items-center justify-between border-t border-dashed border-slate-200 pt-5">
-                <span className="font-semibold text-slate-900">
+              <div className="mt-6 flex items-center justify-between border-t border-dashed border-line pt-5">
+                <span className="font-semibold text-ink">
                   Order total
                 </span>
-                <span className="text-xl font-bold text-slate-900">
+                <span className="text-xl font-bold text-ink">
                   ${Number(order.totalPrice).toFixed(2)}
                 </span>
               </div>
@@ -333,13 +333,13 @@ export default function TrackOrder() {
 
         {/* Footer */}
         {lastUpdated && (
-          <p className="mt-5 flex items-center justify-center gap-2 text-xs text-slate-500">
+          <p className="mt-5 flex items-center justify-center gap-2 text-xs text-muted">
             <Clock3 size={14} />
             Updated at {lastUpdated.toLocaleTimeString()}
           </p>
         )}
 
-        <p className="mt-4 text-center text-xs leading-relaxed text-slate-400">
+        <p className="mt-4 text-center text-xs leading-relaxed text-subtle">
           Keep this tracking link to check your order.
           <br />
           Need help? Ask the restaurant staff.

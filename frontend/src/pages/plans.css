@@ -41,7 +41,7 @@
   padding: clamp(1.25rem, 3vw, 2rem);
   border: 1px solid var(--qb-line);
   border-radius: 17px;
-  background: #faf5ed;
+  background: var(--qb-surface);
 }
 
 .qb-plans .qb-plan-card {
@@ -62,8 +62,8 @@
   place-items: center;
   margin-bottom: 1rem;
   border-radius: 50%;
-  background: #ede1ce;
-  color: #7a2e2e;
+  background: var(--qb-tint);
+  color: var(--qb-burgundy);
 }
 
 .qb-plans .qb-plan-card h2 {
@@ -89,7 +89,7 @@
 .qb-plans .qb-plan-card li svg {
   flex: none;
   margin-top: 0.125rem;
-  color: #7a2e2e;
+  color: var(--qb-burgundy);
 }
 
 .qb-plans .qb-plan-card .qb-button {
@@ -100,7 +100,7 @@
 .qb-plans .qb-request {
   scroll-margin-top: 1rem;
   border-top: 1px solid var(--qb-line);
-  background: #f6efe7;
+  background: var(--qb-soft);
 }
 
 .qb-plans .qb-request-inner {
@@ -137,9 +137,9 @@
   min-width: 0;
   min-height: 46px;
   padding: 0.625rem 0.75rem;
-  border: 1px solid #bfb0a0;
+  border: 1px solid var(--qb-line-strong);
   border-radius: 10px;
-  background: #fff7e9;
+  background: var(--qb-cream);
   color: var(--qb-ink);
   font: inherit;
   font-size: 1rem;

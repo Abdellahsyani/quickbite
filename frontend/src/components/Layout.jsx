@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import api from '../api';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, Utensils, ChefHat, LogOut, Store, Users } from 'lucide-react';
+import { LayoutDashboard, Utensils, ChefHat, LogOut, Store, Users, Building2 } from 'lucide-react';
 
 export default function Layout() {
   // Grab the user's role from their passport
@@ -37,22 +37,22 @@ export default function Layout() {
   const isActive = (path) => location.pathname === path;
   const linkStyles = (active) =>
     `flex shrink-0 items-center gap-3 whitespace-nowrap px-4 py-3 rounded-xl font-bold transition-all ${active
-      ? 'bg-blue-600 text-white shadow-md shadow-blue-600/20'
-      : 'text-slate-500 hover:bg-slate-100 hover:text-slate-900'
+      ? 'bg-burgundy text-cream shadow-md shadow-burgundy/20'
+      : 'text-muted hover:bg-soft hover:text-ink'
     }`;
 
   return (
-    <div className="flex min-h-dvh flex-col bg-slate-50 lg:h-dvh lg:flex-row lg:overflow-hidden">
+    <div className="flex min-h-dvh flex-col bg-paper lg:h-dvh lg:flex-row lg:overflow-hidden">
 
       {/* SIDEBAR NAVIGATION */}
-      <aside className="w-full shrink-0 bg-white border-b border-slate-200 flex flex-col z-20 lg:w-64 lg:border-b-0 lg:border-r">
+      <aside className="w-full shrink-0 bg-surface border-b border-line flex flex-col z-20 lg:w-64 lg:border-b-0 lg:border-r">
 
         {/* Brand Logo */}
-        <div className="p-4 lg:p-6 flex items-center gap-3 border-b border-slate-100">
-          <div className="w-10 h-10 shrink-0 bg-blue-600 rounded-lg flex items-center justify-center text-white shadow-sm">
+        <div className="p-4 lg:p-6 flex items-center gap-3 border-b border-line">
+          <div className="w-10 h-10 shrink-0 bg-burgundy rounded-lg flex items-center justify-center text-white shadow-sm">
             <Store size={20} />
           </div>
-          <span className="min-w-0 break-words text-xl font-black text-slate-900 tracking-tight">{brandName}</span>
+          <span className="min-w-0 break-words text-xl font-black text-ink tracking-tight">{brandName}</span>
         </div>
 
         {/* Navigation Links */}
@@ -72,6 +72,15 @@ export default function Layout() {
                 Dashboard
               </Link>
 
+              <Link
+                to="/restaurant-profile"
+                className={linkStyles(isActive('/restaurant-profile'))}
+                aria-current={isActive('/restaurant-profile') ? 'page' : undefined}
+              >
+                <Building2 size={20} aria-hidden="true" />
+                Restaurant profile
+              </Link>
+
               <Link to="/menu" className={linkStyles(isActive('/menu'))}>
                 <Utensils size={20} />
                 Menu Management
@@ -86,10 +95,10 @@ export default function Layout() {
         </nav>
 
         {/* User Profile & Logout */}
-        <div className="flex items-center justify-between gap-3 px-4 py-2 border-t border-slate-100 lg:block lg:p-4">
+        <div className="flex items-center justify-between gap-3 px-4 py-2 border-t border-line lg:block lg:p-4">
           <div className="px-2 lg:mb-4">
-            <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Logged in as</p>
-            <p className="text-sm font-bold text-slate-900 capitalize">{role}</p>
+            <p className="text-xs font-bold text-subtle uppercase tracking-wider mb-1">Logged in as</p>
+            <p className="text-sm font-bold text-ink capitalize">{role}</p>
           </div>
 
           <button

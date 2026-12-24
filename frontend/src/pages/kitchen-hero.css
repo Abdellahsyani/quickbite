@@ -58,7 +58,7 @@
 .qb-kitchen-copy .qb-kitchen-description {
   max-width: 31rem;
   margin: 1.4rem auto 0;
-  color: #fff7e9;
+  color: var(--qb-cream);
   font-size: clamp(1rem, 2vw, 1.2rem);
   line-height: 1.55;
   text-wrap: pretty;
@@ -76,16 +76,16 @@
 .qb-kitchen-actions .qb-kitchen-demo {
   border: 1px solid #f8ecd8;
   background: rgb(28 17 11 / 48%);
-  color: #fff7e9;
+  color: var(--qb-cream);
 }
 
 .qb-kitchen-actions .qb-kitchen-demo:hover {
-  background: #fff7e9;
+  background: var(--qb-cream);
   color: #241710;
 }
 
 .qb-kitchen-actions .qb-button:focus-visible {
-  outline: 2px solid #fff7e9;
+  outline: 2px solid var(--qb-cream);
   outline-offset: 4px;
 }
 
