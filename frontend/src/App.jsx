@@ -13,6 +13,8 @@ import ModeratorDashboard from './pages/ModeratorDashboard';
 import RestaurantQRPage from './pages/RestaurantQRPage';
 import HomePage from './pages/HomePage';
 import Plans from './pages/Plans';
+import RestaurantProfile from './pages/RestaurantProfile';
+import RestaurantProfileSettings from './pages/RestaurantProfileSettings';
 
 export default function App() {
   return (
@@ -44,6 +46,7 @@ export default function App() {
           <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
             <Route path="menu" element={<Menu />} />
             <Route path="AdminDashboard" element={<AdminDashboard />} />
+            <Route path="restaurant-profile" element={<RestaurantProfileSettings />} />
             <Route path="staff" element={<StaffManagement />} />
             <Route path="restaurant-qr" element={<RestaurantQRPage />} />
           </Route>
