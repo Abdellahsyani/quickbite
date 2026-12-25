@@ -123,10 +123,12 @@ function Walkthrough() {
   const trackRef = useRef(null);
   const panelRef = useRef(null);
   const listRef = useRef(null);
+  const previewRef = useRef(null);
 
   useEffect(() => {
     const track = trackRef.current;
     const panel = panelRef.current;
+    const preview = previewRef.current;
     const items = Array.from(listRef.current.children);
     let frame = null;
 
@@ -137,10 +139,13 @@ function Walkthrough() {
       if (panelStyle.position === "sticky") {
         const distance = parseFloat(panelStyle.top) - track.getBoundingClientRect().top;
         const travel = track.offsetHeight - panel.offsetHeight;
-        const index = Math.floor((distance / travel) * steps.length);
+        const index = travel > 0 ? Math.floor((distance / travel) * steps.length) : 0;
         setActive(Math.max(0, Math.min(index, steps.length - 1)));
       } else {
-        const readingLine = window.innerHeight * 0.25;
+        const previewStyle = window.getComputedStyle(preview);
+        const readingLine = previewStyle.position === "sticky"
+          ? parseFloat(previewStyle.top) + preview.offsetHeight + 18
+          : window.innerHeight * 0.25;
         const index = items.findLastIndex((item) => item.getBoundingClientRect().top <= readingLine);
         setActive(Math.max(0, index));
       }
@@ -155,6 +160,7 @@ function Walkthrough() {
     const observer = new ResizeObserver(scheduleUpdate);
     observer.observe(track);
     observer.observe(panel);
+    observer.observe(preview);
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
     window.addEventListener("resize", scheduleUpdate);
     // The fragment target may mount after the browser's initial anchor lookup.
@@ -171,6 +177,15 @@ function Walkthrough() {
     };
   }, []);
 
+  const progress = (
+    <progress
+      className="qb-step-progress"
+      aria-label="Walkthrough progress"
+      value={active + 1}
+      max={steps.length}
+    />
+  );
+
   return (
     <section
       className="qb-wrap qb-walkthrough"
@@ -185,7 +200,10 @@ function Walkthrough() {
             <p>See how guests scan the QR code, browse the menu, and order from their table.</p>
           </div>
 
-          <WalkthroughPreview scenes={steps} active={active} />
+          <div className="qb-walkthrough-preview" ref={previewRef}>
+            <WalkthroughPreview scenes={steps} active={active} />
+            {progress}
+          </div>
 
           <div className="qb-walkthrough-controls">
             <ol className="qb-steps" role="list" ref={listRef}>
@@ -202,12 +220,7 @@ function Walkthrough() {
                 </li>
               ))}
             </ol>
-            <progress
-              className="qb-step-progress"
-              aria-label="Walkthrough progress"
-              value={active + 1}
-              max={steps.length}
-            />
+            {progress}
           </div>
         </div>
       </div>

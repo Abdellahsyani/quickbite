@@ -3,6 +3,7 @@ import { useParams, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
 import {
   ShoppingBag,
+  Star,
   ChefHat,
   Check,
   CheckCircle2,
@@ -33,6 +34,93 @@ const steps = [
     icon: CheckCircle2,
   },
 ];
+
+function VisitReview({ id, token, alreadyReviewed }) {
+  const [rating, setRating] = useState(0);
+  const [comment, setComment] = useState('');
+  const [status, setStatus] = useState('idle');
+  const [error, setError] = useState('');
+  const submitting = status === 'submitting';
+
+  async function submit(event) {
+    event.preventDefault();
+    if (!rating || submitting) return;
+
+    setStatus('submitting');
+    setError('');
+    try {
+      await axios.post(
+        `${api.defaults.baseURL}/orders/${id}/review`,
+        { token, rating, comment },
+        { timeout: 10000 },
+      );
+      setStatus('submitted');
+    } catch (err) {
+      if (err.response?.data?.code === 'ALREADY_REVIEWED') {
+        setStatus('already-reviewed');
+      } else {
+        setStatus('failed');
+        setError(err.response?.data?.message || 'Unable to save your review. Please try again.');
+      }
+    }
+  }
+
+  return (
+    <section className="border-b border-line px-6 py-7 sm:px-8" aria-labelledby="visit-review-title">
+      <h2 id="visit-review-title" className="mb-3 text-lg font-bold text-ink">
+        Rate your visit
+      </h2>
+      <div role="status" className="text-sm text-muted">
+        {alreadyReviewed || status === 'already-reviewed'
+          ? 'Already reviewed'
+          : status === 'submitted' ? 'Thanks! Your review was submitted.' : null}
+      </div>
+      {!alreadyReviewed && status !== 'already-reviewed' && status !== 'submitted' && (
+        <form onSubmit={submit}>
+          <fieldset disabled={submitting}>
+            <legend className="text-sm font-medium text-ink">Your rating</legend>
+            <div className="mt-1 flex">
+              {[1, 2, 3, 4, 5].map(value => (
+                <label key={value} className="cursor-pointer">
+                  <input
+                    className="peer sr-only"
+                    type="radio"
+                    name="rating"
+                    value={value}
+                    checked={rating === value}
+                    onChange={() => setRating(value)}
+                    required
+                  />
+                  <span className="sr-only">{value} {value === 1 ? 'star' : 'stars'}</span>
+                  <span className="grid size-11 place-items-center rounded-lg text-burgundy peer-focus-visible:ring-2 peer-focus-visible:ring-burgundy">
+                    <Star size={24} fill={value <= rating ? 'currentColor' : 'none'} aria-hidden="true" />
+                  </span>
+                </label>
+              ))}
+            </div>
+            <label className="mt-3 block text-sm font-medium text-ink">
+              Comment (optional)
+              <textarea
+                className="mt-2 block w-full rounded-lg border border-line p-3"
+                rows={3}
+                value={comment}
+                onChange={event => setComment(event.target.value)}
+              />
+            </label>
+          </fieldset>
+          {error && <p role="alert" className="mt-3 text-sm text-red-700">{error}</p>}
+          <button
+            type="submit"
+            disabled={!rating || submitting}
+            className="mt-4 rounded-lg bg-burgundy px-4 py-2 font-semibold text-white disabled:opacity-60"
+          >
+            {submitting ? 'Submitting…' : 'Submit review'}
+          </button>
+        </form>
+      )}
+    </section>
+  );
+}
 
 export default function TrackOrder() {
   const { id } = useParams();
@@ -240,6 +328,10 @@ export default function TrackOrder() {
                 {order.table}
               </span>
             </section>
+
+            {(order.reviewEligible || order.alreadyReviewed) && (
+              <VisitReview key={`${id}:${token}`} id={id} token={token} alreadyReviewed={order.alreadyReviewed} />
+            )}
 
             {/* Progress */}
             {!cancelled && (

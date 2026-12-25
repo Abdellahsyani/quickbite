@@ -140,9 +140,16 @@
   grid-area: controls;
 }
 
-.qb-walkthrough .qb-preview {
+.qb-walkthrough-preview {
   grid-area: preview;
   align-self: center;
+}
+
+.qb-walkthrough-preview .qb-step-progress {
+  display: none;
+}
+
+.qb-walkthrough .qb-preview {
   margin: 0;
   overflow: hidden;
   border: 1px solid #5c4839;
@@ -681,7 +688,7 @@
   }
 
   .qb-walkthrough-track::after,
-  .qb-walkthrough .qb-preview-sticky {
+  .qb-walkthrough-preview {
     display: none;
   }
 
@@ -697,9 +704,6 @@
   }
 
   .qb-walkthrough .qb-step-progress {
-    position: sticky;
-    z-index: 2;
-    top: 0.5rem;
     order: -1;
     margin: 0 0 1rem;
   }
@@ -711,6 +715,55 @@
   .qb-walkthrough .qb-preview-inline {
     display: block;
     margin-top: 0.5rem;
+  }
+}
+
+@media (max-width: 760px) and (min-height: 560px) and (orientation: portrait) {
+  .qb-walkthrough-panel {
+    display: block;
+  }
+
+  .qb-walkthrough-preview {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+    display: block;
+    margin-top: 1rem;
+    padding-block: 0.5rem;
+    background: var(--qb-paper);
+  }
+
+  .qb-walkthrough-preview .qb-preview-scenes {
+    height: min(30svh, 15rem);
+    aspect-ratio: auto;
+  }
+
+  .qb-walkthrough-preview .qb-preview-footer {
+    min-height: 0;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .qb-preview .qb-preview-scene {
+    transition-duration: 200ms;
+  }
+
+  .qb-walkthrough-preview .qb-step-progress {
+    display: block;
+    margin: 0.5rem 0 0;
+  }
+
+  .qb-walkthrough-controls > .qb-step-progress,
+  .qb-walkthrough .qb-preview-inline {
+    display: none;
+  }
+
+  .qb-walkthrough .qb-steps {
+    gap: 0;
+  }
+
+  .qb-walkthrough .qb-steps > li {
+    min-height: 46svh;
+    padding-top: 0.5rem;
   }
 }
 
