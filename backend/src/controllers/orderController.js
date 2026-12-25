@@ -1,6 +1,15 @@
 import jwt from "jsonwebtoken";
 import { prisma } from "../config/db.js";
 
+const isReviewEligible = (order) =>
+  order.status === "COMPLETED" && order.restaurantId != null;
+
+const alreadyReviewed = (res) =>
+  res.status(409).json({
+    code: "ALREADY_REVIEWED",
+    message: "This order already has a review",
+  });
+
 export const createOrderReview = async (req, res) => {
   const orderId = Number(req.params.id);
   const { token, rating, comment } = req.body ?? {};
@@ -40,14 +49,16 @@ export const createOrderReview = async (req, res) => {
   try {
     const order = await prisma.order.findUnique({
       where: { id: orderId },
-      select: { status: true, restaurantId: true },
+      select: { status: true, restaurantId: true, review: { select: { id: true } } },
     });
 
     if (!order) {
       return res.status(404).json({ message: "Order not found" });
     }
 
-    if (order.status !== "COMPLETED" || order.restaurantId === null) {
+    if (order.review) return alreadyReviewed(res);
+
+    if (!isReviewEligible(order)) {
       return res
         .status(409)
         .json({ message: "This order is not eligible for a review" });
@@ -66,9 +77,7 @@ export const createOrderReview = async (req, res) => {
     return res.status(201).json({ review });
   } catch (error) {
     if (error.code === "P2002") {
-      return res
-        .status(409)
-        .json({ message: "This order already has a review" });
+      return alreadyReviewed(res);
     }
 
     console.error("Unable to create order review:", error);
@@ -373,13 +382,20 @@ export const trackOrder = async (req, res) => {
         table: true,
         totalPrice: true,
         createdAt: true,
+        restaurantId: true,
+        review: { select: { id: true } },
         items: {
           select: { quantity: true, menuItem: { select: { name: true } } },
         },
       },
     });
     if (!order) return res.status(404).json({ message: "Order not found" });
-    return res.json(order);
+    const { restaurantId, review, ...trackedOrder } = order;
+    return res.json({
+      ...trackedOrder,
+      reviewEligible: isReviewEligible({ status: trackedOrder.status, restaurantId }) && !review,
+      alreadyReviewed: Boolean(review),
+    });
   } catch {
     return res.status(500).json({ message: "Unable to fetch order" });
   }

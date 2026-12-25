@@ -96,6 +96,23 @@
     padding-top: 4.5rem;
   }
 
+  .qb-kitchen-copy .qb-kitchen-actions {
+    width: min(100%, 18rem);
+    flex-direction: column;
+    flex-wrap: nowrap;
+    margin-inline: auto;
+  }
+
+  .qb-kitchen-actions .qb-button {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .qb-kitchen-actions .qb-button svg {
+    order: -1;
+    flex-shrink: 0;
+  }
+
   .qb-kitchen-hero .qb-kitchen-photo {
     object-position: 22% center;
   }
