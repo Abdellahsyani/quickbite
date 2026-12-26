@@ -20,6 +20,10 @@
   --qb-cover-ratio: 16 / 9;
 }
 
+@theme {
+  --font-heading: Georgia, "Times New Roman", serif;
+}
+
 @theme inline {
   --color-paper: var(--qb-paper);
   --color-surface: var(--qb-surface);

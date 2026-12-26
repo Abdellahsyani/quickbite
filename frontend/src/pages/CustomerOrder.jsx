@@ -179,7 +179,7 @@ export default function CustomerOrder() {
   if (error) {
     return (
       <main className="p-8 text-center">
-        <h1 className="text-2xl font-bold">{error}</h1>
+        <h1 className="font-heading text-2xl font-bold">{error}</h1>
         <p className="mt-3">
           Please scan the restaurant’s QR code again or ask the staff.
         </p>
@@ -194,7 +194,7 @@ export default function CustomerOrder() {
       {/* LEFT: Premium Menu Browsing */}
       <div className="flex min-w-0 flex-1 flex-col lg:overflow-hidden">
         <div className="bg-surface px-4 py-5 sm:px-6 lg:px-8 border-b border-line shrink-0">
-          <h1 className="text-2xl font-bold text-ink mb-6">Place Order</h1>
+          <h1 className="font-heading text-2xl font-bold text-ink mb-6">Place Order</h1>
 
           <div className="flex min-w-0 flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
             <div className="flex w-full min-w-0 gap-2 overflow-x-auto pb-2 xl:flex-1">
@@ -242,7 +242,7 @@ export default function CustomerOrder() {
       {/* RIGHT: Cart / Bucket Sidebar */}
       <div id="order-cart" tabIndex={-1} className="scroll-mt-4 z-10 flex w-full shrink-0 flex-col border-t border-line bg-surface shadow-xl lg:w-96 lg:border-l lg:border-t-0">
         <div className="p-6 border-b border-line bg-surface">
-          <h2 className="text-xl font-bold text-ink flex items-center gap-2">
+          <h2 className="font-heading text-xl font-bold text-ink flex items-center gap-2">
             <ShoppingBag /> Current Order
           </h2>
         </div>
@@ -336,7 +336,7 @@ export default function CustomerOrder() {
               <CheckCircle size={40} className="text-green-600" strokeWidth={2.5} />
             </div>
 
-            <h2 className="text-3xl font-bold text-ink text-center mb-2">Order Sent!</h2>
+            <h2 className="font-heading text-3xl font-bold text-ink text-center mb-2">Order Sent!</h2>
             <p className="text-muted text-center font-medium mb-8">The kitchen is preparing your food.</p>
 
             {/* NEW TRACKING BUTTON */}

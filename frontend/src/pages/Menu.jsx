@@ -172,7 +172,7 @@ export default function Menu() {
   if (error) {
     return (
       <main className="p-8 text-center">
-        <h1 className="text-2xl font-bold">{error}</h1>
+        <h1 className="font-heading text-2xl font-bold">{error}</h1>
         <p className="mt-3">
           Please scan the restaurant’s QR code again or ask the staff.
         </p>
@@ -190,7 +190,7 @@ export default function Menu() {
         {/* Title & Add Button Row */}
         <div className="flex flex-wrap justify-between items-center gap-4 mb-6">
           <div>
-            <h1 className="text-[22px] font-bold text-ink leading-tight">Menu Catalog</h1>
+            <h1 className="font-heading text-[22px] font-bold text-ink leading-tight">Menu Catalog</h1>
             <p className="text-sm text-subtle mt-1">
               {totalItems} items · {availItems} available · {unavailItems} unavailable
             </p>
@@ -372,7 +372,7 @@ export default function Menu() {
         <div className="fixed inset-0 bg-ink/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
           <div className="bg-surface rounded-2xl shadow-xl w-full max-w-md p-6 max-h-[90vh] overflow-y-auto">
             <div className="flex flex-wrap justify-between items-center gap-4 mb-6">
-              <h2 className="text-xl font-bold text-ink"> {editingItemId ? "Edit Item" : "Add New Item"}</h2>
+              <h2 className="font-heading text-xl font-bold text-ink"> {editingItemId ? "Edit Item" : "Add New Item"}</h2>
               <button
                 onClick={() => {
                   setIsModalOpen(false);

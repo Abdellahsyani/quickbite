@@ -67,7 +67,7 @@ function VisitReview({ id, token, alreadyReviewed }) {
 
   return (
     <section className="border-b border-line px-6 py-7 sm:px-8" aria-labelledby="visit-review-title">
-      <h2 id="visit-review-title" className="mb-3 text-lg font-bold text-ink">
+      <h2 id="visit-review-title" className="font-heading mb-3 text-lg font-bold text-ink">
         Rate your visit
       </h2>
       <div role="status" className="text-sm text-muted">
@@ -248,7 +248,7 @@ export default function TrackOrder() {
               size={32}
               className="mx-auto mb-4 animate-spin text-burgundy"
             />
-            <h1 className="text-lg font-semibold text-ink">
+            <h1 className="font-heading text-lg font-semibold text-ink">
               Finding your order
             </h1>
             <p className="mt-2 text-sm text-muted">
@@ -315,7 +315,7 @@ export default function TrackOrder() {
               </p>
 
               <div role="status" aria-live="polite">
-                <h1 className="text-2xl font-bold text-ink">
+                <h1 className="font-heading text-2xl font-bold text-ink">
                   {headline}
                 </h1>
                 <p className="mt-2 text-sm leading-relaxed text-muted">

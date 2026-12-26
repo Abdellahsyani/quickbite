@@ -57,7 +57,7 @@ export default function AdminDashboard() {
       {/* Header */}
       <header className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-ink">
+          <h1 className="font-heading text-3xl font-bold tracking-tight text-ink">
             Analytics Overview
           </h1>
           <p className="mt-1 text-muted">
@@ -132,7 +132,7 @@ export default function AdminDashboard() {
         {/* Recent Transactions Table */}
         <div className="xl:col-span-2 bg-surface rounded-2xl border border-line shadow-sm overflow-hidden flex flex-col">
           <div className="p-4 sm:p-6 border-b border-line flex flex-wrap gap-3 justify-between items-center">
-            <h3 className="font-bold text-lg text-ink">Recent Transactions</h3>
+            <h3 className="font-heading font-bold text-lg text-ink">Recent Transactions</h3>
             <button className="text-sm font-medium text-burgundy hover:text-burgundy-dark">View All</button>
           </div>
 
@@ -175,7 +175,7 @@ export default function AdminDashboard() {
         {/* Top Selling Items */}
         <div className="bg-surface rounded-2xl border border-line shadow-sm flex flex-col">
           <div className="p-6 border-b border-line">
-            <h3 className="font-bold text-lg text-ink flex items-center gap-2">
+            <h3 className="font-heading font-bold text-lg text-ink flex items-center gap-2">
               <Utensils size={20} className="text-subtle" /> Top Selling Items
             </h3>
           </div>

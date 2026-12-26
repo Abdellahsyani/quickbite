@@ -36,7 +36,7 @@ export default function ModeratorDashboard() {
   return (
     <div className="p-4 sm:p-6 lg:p-8 bg-paper min-h-dvh">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-ink tracking-tight">Platform Overview</h1>
+        <h1 className="font-heading text-3xl font-bold text-ink tracking-tight">Platform Overview</h1>
         <p className="text-muted mt-1">Monitor QuickBite network health and onboard new clients.</p>
       </div>
 
@@ -84,7 +84,7 @@ export default function ModeratorDashboard() {
 
         {/* Onboarding Tool */}
         <div className="bg-surface p-6 rounded-2xl border border-line shadow-sm h-fit">
-          <h2 className="text-lg font-bold text-ink mb-4 flex items-center gap-2">
+          <h2 className="font-heading text-lg font-bold text-ink mb-4 flex items-center gap-2">
             <LinkIcon size={20} className="text-burgundy" />
             Client Onboarding
           </h2>
@@ -117,7 +117,7 @@ export default function ModeratorDashboard() {
 
         {/* Global Insights */}
         <div className="bg-surface p-6 rounded-2xl border border-line shadow-sm">
-          <h2 className="text-lg font-bold text-ink mb-6 flex items-center gap-2">
+          <h2 className="font-heading text-lg font-bold text-ink mb-6 flex items-center gap-2">
             <Utensils size={20} className="text-burgundy" />
             Global Top Selling Items
           </h2>

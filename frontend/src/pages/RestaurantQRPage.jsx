@@ -75,7 +75,7 @@ export default function RestaurantQRPage() {
         </Link>
 
         <div className="mb-8 mt-8">
-          <h1 className="text-2xl font-bold tracking-tight text-ink">
+          <h1 className="font-heading text-2xl font-bold tracking-tight text-ink">
             Your menu QR code
           </h1>
           <p className="mt-2 text-sm text-muted">
@@ -107,7 +107,7 @@ export default function RestaurantQRPage() {
                 Welcome to
               </p>
 
-              <h2 className="mt-3 break-words text-3xl font-bold tracking-tight text-ink">
+              <h2 className="font-heading mt-3 break-words text-3xl font-bold tracking-tight text-ink">
                 {restaurant.name}
               </h2>
 

@@ -83,7 +83,7 @@ function ProfileContent({ restaurantId }) {
   }, [restaurantId]);
 
   if (result.status === "loading") return <p role="status">Loading restaurant…</p>;
-  if (result.status === "missing") return <h1>Restaurant not found</h1>;
+  if (result.status === "missing") return <h1 className="font-heading">Restaurant not found</h1>;
   if (result.status === "error") {
     return <p role="alert">Couldn’t load this restaurant. Refresh to try again.</p>;
   }
@@ -97,7 +97,7 @@ function ProfileContent({ restaurantId }) {
   return (
     <>
       <RestaurantCover url={restaurant.coverImageUrl} />
-      <h1>{restaurant.name}</h1>
+      <h1 className="font-heading">{restaurant.name}</h1>
       {address ? (
         <p className="qb-card-detail"><MapPin size={18} aria-hidden="true" /> {address}</p>
       ) : (
@@ -129,7 +129,7 @@ function ProfileContent({ restaurantId }) {
       {!restaurant.sampleMenuUrl && <p>No sample menu available.</p>}
 
       <section className="qb-profile-reviews" aria-labelledby="qb-reviews-title">
-        <h2 id="qb-reviews-title">Reviews</h2>
+        <h2 id="qb-reviews-title" className="font-heading">Reviews</h2>
         {restaurant.reviews.length ? (
           <ul>
             {restaurant.reviews.map((review) => (

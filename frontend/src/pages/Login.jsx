@@ -49,7 +49,7 @@ export default function Login() {
           <Lock size={32} className="text-burgundy" />
         </div>
 
-        <h2 className="text-3xl font-bold text-ink mb-2">Staff Portal</h2>
+        <h2 className="font-heading text-3xl font-bold text-ink mb-2">Staff Portal</h2>
         <p className="text-muted font-medium mb-8">Sign in to access your dashboard.</p>
 
         {error && (

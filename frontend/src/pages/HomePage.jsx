@@ -64,7 +64,7 @@ function KitchenHero({ onWatch }) {
         fetchPriority="high"
       />
       <div className="qb-kitchen-copy">
-        <h1 id="qb-home-title" className="qb-kitchen-title">
+        <h1 id="qb-home-title" className="font-heading qb-kitchen-title">
           Good food. <em className="qb-kitchen-accent">One scan away.</em>
         </h1>
         <p className="qb-kitchen-description">
@@ -196,7 +196,7 @@ function Walkthrough() {
       <div className="qb-walkthrough-track" ref={trackRef}>
         <div className="qb-walkthrough-panel" ref={panelRef}>
           <div className="qb-walkthrough-intro">
-            <h2 id="qb-walkthrough-title">From the table to the kitchen.</h2>
+            <h2 id="qb-walkthrough-title" className="font-heading">From the table to the kitchen.</h2>
             <p>See how guests scan the QR code, browse the menu, and order from their table.</p>
           </div>
 
@@ -268,7 +268,7 @@ function Restaurants() {
       <div className="qb-wrap">
         <div className="qb-directory-head">
           <div>
-            <h2 id="qb-directory-title">Browse restaurants</h2>
+            <h2 id="qb-directory-title" className="font-heading">Browse restaurants</h2>
             <p>Find a restaurant, read diner feedback, and see what’s on the menu.</p>
           </div>
           <label className="qb-search">
@@ -384,7 +384,7 @@ export default function HomePage() {
             alt=""
           />
           <div>
-            <h2 id="qb-owner-title">QuickBite for restaurants</h2>
+            <h2 id="qb-owner-title" className="font-heading">QuickBite for restaurants</h2>
             <p>Give guests a QR menu they can browse and order from right at the table.</p>
             <Link className="qb-button qb-primary" to="/plans">
               Explore restaurant plans <ArrowRight size={17} aria-hidden="true" />
@@ -407,7 +407,7 @@ export default function HomePage() {
         onClose={() => video.current.pause()}
       >
         <div className="qb-dialog-head">
-          <h2 id="qb-demo-title">QuickBite demo</h2>
+          <h2 id="qb-demo-title" className="font-heading">QuickBite demo</h2>
           <form method="dialog">
             <button type="submit" aria-label="Close demo">
               <X size={22} aria-hidden="true" />

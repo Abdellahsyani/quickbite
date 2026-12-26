@@ -20,7 +20,7 @@ export default function Register() {
           <div className="w-16 h-16 bg-tint rounded-2xl flex items-center justify-center mx-auto mb-6">
             <Store size={32} className="text-burgundy" />
           </div>
-          <h1 className="text-3xl font-bold text-ink mb-4">QuickBite POS</h1>
+          <h1 className="font-heading text-3xl font-bold text-ink mb-4">QuickBite POS</h1>
           <p className="text-muted mb-8 font-medium leading-relaxed">
             QuickBite is an invite-only restaurant management platform.
             If you are a restaurant owner looking to upgrade your operations, contact our sales team to purchase a license.
@@ -50,7 +50,7 @@ export default function Register() {
     <div className="min-h-screen bg-paper flex flex-col justify-center items-center p-4">
       <div className="max-w-md w-full bg-surface rounded-3xl shadow-xl border border-line p-5 sm:p-8">
 
-        <h2 className="text-3xl font-bold text-ink mb-2">Setup Account</h2>
+        <h2 className="font-heading text-3xl font-bold text-ink mb-2">Setup Account</h2>
         <p className="text-muted font-medium mb-8">Welcome to QuickBite. Enter your details to claim your admin account.</p>
 
         {error && (

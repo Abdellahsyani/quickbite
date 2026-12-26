@@ -67,7 +67,7 @@ export default function StaffManagement() {
 
       {/* Page Header */}
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-ink tracking-tight">Staff Management</h1>
+        <h1 className="font-heading text-3xl font-bold text-ink tracking-tight">Staff Management</h1>
         <p className="text-muted mt-1">Create and manage accounts for your kitchen team.</p>
       </div>
 
@@ -75,7 +75,7 @@ export default function StaffManagement() {
 
         {/* LEFT COLUMN: CREATE STAFF FORM */}
         <div className="bg-surface p-6 rounded-2xl border border-line shadow-sm h-fit">
-          <h2 className="font-bold text-lg text-ink mb-6 flex items-center gap-2">
+          <h2 className="font-heading font-bold text-lg text-ink mb-6 flex items-center gap-2">
             <UserPlus size={20} className="text-burgundy" />
             Add New Chef
           </h2>
@@ -192,7 +192,7 @@ export default function StaffManagement() {
         {/* RIGHT COLUMN: ACTIVE STAFF LIST */}
         <div className="xl:col-span-2 bg-surface rounded-2xl border border-line shadow-sm overflow-hidden h-fit">
           <div className="p-6 border-b border-line">
-            <h3 className="font-bold text-lg text-ink flex items-center gap-2">
+            <h3 className="font-heading font-bold text-lg text-ink flex items-center gap-2">
               <ChefHat size={20} className="text-subtle" />
               Active Kitchen Staff
             </h3>

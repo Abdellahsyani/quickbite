@@ -86,7 +86,7 @@ export default function LiveOrders() {
       {/* --- HEADER SECTION (Unchanged) --- */}
       <div className="flex flex-wrap justify-between items-center gap-4 mb-8">
         <div>
-          <h1 className="text-2xl font-bold text-ink">
+          <h1 className="font-heading text-2xl font-bold text-ink">
             Live Orders <span className="text-subtle font-normal">/ KDS</span>
           </h1>
           <p className="text-sm text-muted mt-1">

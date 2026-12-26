@@ -40,7 +40,7 @@ function MediaEditor({ field, title, uploadLabel, replaceLabel, savedPath, selec
 
   return (
     <section className={cardClass} aria-labelledby={`${field}-heading`}>
-      <h2 id={`${field}-heading`} className="mb-4 flex items-center gap-2 text-lg font-bold">
+      <h2 id={`${field}-heading`} className="font-heading mb-4 flex items-center gap-2 text-lg font-bold">
         <Icon size={20} className="text-burgundy" aria-hidden="true" /> {title}
       </h2>
       <div className="relative grid aspect-(--qb-cover-ratio) w-full place-items-center overflow-hidden rounded-xl border border-line bg-tint">
@@ -179,7 +179,7 @@ export default function RestaurantProfileForm() {
     <>
       <header className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5 sm:mb-8">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Restaurant profile</h1>
+          <h1 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">Restaurant profile</h1>
           {profile && <p className="mt-1 text-lg text-muted">{profile.name}</p>}
         </div>
         {profile?.id && (
@@ -194,7 +194,7 @@ export default function RestaurantProfileForm() {
         <form onSubmit={save}>
           <fieldset disabled={saving} className="grid min-w-0 gap-4 sm:gap-5">
             <section className={cardClass} aria-labelledby="profile-location">
-              <h2 id="profile-location" className="mb-4 flex items-center gap-2 text-lg font-bold">
+              <h2 id="profile-location" className="font-heading mb-4 flex items-center gap-2 text-lg font-bold">
                 <MapPin size={20} className="text-burgundy" aria-hidden="true" /> Location
               </h2>
               <div className="grid gap-4 md:grid-cols-[2fr_1fr]">

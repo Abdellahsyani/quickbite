@@ -52,14 +52,14 @@ export default function Plans() {
       <main>
         <section className="qb-wrap qb-plan-overview" aria-labelledby="qb-plans-title">
           <div className="qb-plans-intro">
-            <h1 id="qb-plans-title">QuickBite for restaurants</h1>
+            <h1 id="qb-plans-title" className="font-heading">QuickBite for restaurants</h1>
             <p>Choose a plan and request an invitation to get started.</p>
           </div>
           <div className="qb-plan-grid">
             {plans.map(({ name, description, features, featured, icon: Icon }) => (
               <article key={name} className="qb-plan-card" data-featured={featured}>
                 <span className="qb-plan-icon"><Icon size={25} aria-hidden="true" /></span>
-                <h2>{name}</h2>
+                <h2 className="font-heading">{name}</h2>
                 <p>{description}</p>
                 <ul>
                   {features.map((feature) => <li key={feature}><Check size={17} aria-hidden="true" />{feature}</li>)}
@@ -74,7 +74,7 @@ export default function Plans() {
         <section id="request-access" className="qb-request" aria-labelledby="qb-request-title">
           <div className="qb-wrap qb-request-inner">
             <div>
-              <h2 id="qb-request-title">Request access</h2>
+              <h2 id="qb-request-title" className="font-heading">Request access</h2>
               <p>Restaurant registration is by invitation.</p>
               <p>Open a draft with your details, then send it from your email app to request an invitation.</p>
             </div>
