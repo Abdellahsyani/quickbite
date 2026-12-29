@@ -302,6 +302,31 @@ export default function CustomerOrder() {
               </div>
             ))
           )}
+          {recommendations.length > 0 && (
+            <section aria-labelledby="suggested-add-ons" className="rounded-xl border border-line bg-paper p-3">
+              <h3 id="suggested-add-ons" className="mb-2 font-heading font-bold text-ink">
+                Suggested add-ons
+              </h3>
+              <ul className="space-y-2">
+                {recommendations.map(item => (
+                  <li key={item.id} className="flex items-center justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="text-sm font-bold text-ink">{item.name}</p>
+                      <p className="font-mono text-xs text-muted">${Number(item.price).toFixed(2)}</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => addToCart(item)}
+                      aria-label={`Add ${item.name}`}
+                      className="min-h-11 shrink-0 rounded-lg bg-tint px-3 text-sm font-bold text-burgundy hover:bg-burgundy hover:text-cream"
+                    >
+                      Add
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
 
         <div className="p-6 bg-surface border-t border-line shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.02)]">
