@@ -18,6 +18,7 @@ import "./kitchen-hero.css";
 const baseUrl = import.meta.env.BASE_URL;
 const kitchenImage = baseUrl + "quickbite-motion/open-kitchen.webp";
 const media = baseUrl + "quickbite-motion/";
+const restaurantsPerPage = 6;
 
 const steps = [
   {
@@ -231,6 +232,9 @@ function Walkthrough() {
 function Restaurants() {
   const [directory, setDirectory] = useState({ status: "loading", items: [] });
   const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const sectionRef = useRef(null);
+  const headingRef = useRef(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -258,17 +262,29 @@ function Restaurants() {
   const restaurants = directory.items.filter(({ name, address, city }) =>
     `${name} ${address ?? ""} ${city ?? ""}`.toLowerCase().includes(query),
   );
+  const pageCount = Math.ceil(restaurants.length / restaurantsPerPage);
+  const firstIndex = (page - 1) * restaurantsPerPage;
+  const pageRestaurants = restaurants.slice(firstIndex, firstIndex + restaurantsPerPage);
+
+  function changePage(nextPage) {
+    setPage(nextPage);
+    headingRef.current.focus({ preventScroll: true });
+    sectionRef.current.scrollIntoView({ block: "start" });
+  }
 
   return (
     <section
       className="qb-directory"
       id="restaurants"
       aria-labelledby="qb-directory-title"
+      ref={sectionRef}
     >
       <div className="qb-wrap">
         <div className="qb-directory-head">
           <div>
-            <h2 id="qb-directory-title" className="font-heading">Browse restaurants</h2>
+            <h2 id="qb-directory-title" className="font-heading" ref={headingRef} tabIndex={-1}>
+              Browse restaurants
+            </h2>
             <p>Find a restaurant, read diner feedback, and see what’s on the menu.</p>
           </div>
           <label className="qb-search">
@@ -276,7 +292,10 @@ function Restaurants() {
             <input
               type="search"
               value={search}
-              onChange={(event) => setSearch(event.target.value)}
+              onChange={(event) => {
+                setSearch(event.target.value);
+                setPage(1);
+              }}
               aria-label="Search restaurants by name or location"
               placeholder="Search name or location"
             />
@@ -301,7 +320,7 @@ function Restaurants() {
 
         {restaurants.length > 0 && (
           <div className="qb-restaurant-grid">
-            {restaurants.map((restaurant) => (
+            {pageRestaurants.map((restaurant) => (
               <article className="qb-restaurant" key={restaurant.id}>
                 <RestaurantCover url={restaurant.coverImageUrl} loading="lazy" />
 
@@ -342,6 +361,28 @@ function Restaurants() {
               </article>
             ))}
           </div>
+        )}
+
+        {pageCount > 1 && (
+          <nav className="qb-directory-pagination" aria-label="Restaurant pages">
+            <button
+              type="button"
+              className="qb-button qb-outline"
+              disabled={page === 1}
+              onClick={() => changePage(page - 1)}
+            >
+              Previous
+            </button>
+            <span role="status">Page {page} of {pageCount}</span>
+            <button
+              type="button"
+              className="qb-button qb-outline"
+              disabled={page === pageCount}
+              onClick={() => changePage(page + 1)}
+            >
+              Next
+            </button>
+          </nav>
         )}
       </div>
     </section>
