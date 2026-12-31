@@ -1,26 +1,39 @@
-import { useState } from 'react';
-import { Link as LinkIcon, Copy, CheckCircle, TrendingUp, Store, Utensils, Activity } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import RestaurantCover from '../components/RestaurantCover';
+import { Link as LinkIcon, Copy, CheckCircle, Store, Activity } from 'lucide-react';
 import api from '../api';
 
 export default function ModeratorDashboard() {
   const [inviteLink, setInviteLink] = useState('');
   const [copied, setCopied] = useState(false);
-  // Mock data for the layout structure
-  const mockStats = {
-    totalRestaurants: 12,
-    totalGMV: 45280.50,
-    activeOrders: 34,
-    topItems: [
-      { name: "Double Smashburger", sales: 842 },
-      { name: "Truffle Fries", sales: 610 },
-      { name: "Spicy Chicken Wrap", sales: 495 }
-    ]
-  };
+  const [analytics, setAnalytics] = useState(null);
+  const [analyticsError, setAnalyticsError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const [search, setSearch] = useState('');
+
+  useEffect(() => {
+    const controller = new AbortController();
+    api.get('/moderator/restaurant-analytics', { signal: controller.signal })
+      .then(({ data }) => {
+        if (!controller.signal.aborted) setAnalytics(data);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setAnalyticsError(true);
+      });
+    return () => controller.abort();
+  }, [attempt]);
+
+  const query = search.trim().toLowerCase();
+  const restaurants = analytics?.restaurants.filter(({ name, city }) =>
+    name.toLowerCase().includes(query) || city?.toLowerCase().includes(query)
+  );
 
   const handleGenerateLink = async () => {
     try {
       const response = await api.post('/auth/generate-invite');
-      setInviteLink(response.data.inviteUrl);
+      const registration = new URL(response.data.inviteUrl);
+      setInviteLink(new URL(registration.pathname + registration.search, window.location.origin).href);
       setCopied(false);
     } catch (error) {
       console.error("Failed to generate link:", error);
@@ -40,48 +53,110 @@ export default function ModeratorDashboard() {
         <p className="text-muted mt-1">Monitor QuickBite network health and onboard new clients.</p>
       </div>
 
-      {/* --- TOP METRICS ROW --- */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        <div className="bg-surface p-6 rounded-2xl border border-line shadow-sm">
-          <div className="flex justify-between items-start">
-            <div>
-              <p className="text-sm font-bold text-subtle uppercase tracking-wider mb-1">Active Tenants</p>
-              <h2 className="text-3xl font-bold text-ink">{mockStats.totalRestaurants}</h2>
-            </div>
-            <div className="p-3 bg-tint text-burgundy rounded-xl">
-              <Store size={24} />
-            </div>
-          </div>
+      {analyticsError && (
+        <div role="alert" className="mb-6 rounded-xl border border-line bg-surface p-4">
+          Couldn’t load restaurant analytics.{' '}
+          <button type="button" className="font-bold text-burgundy underline" onClick={() => {
+            setAnalyticsError(false);
+            setAttempt(attempt + 1);
+          }}>Try again</button>
         </div>
+      )}
+      {!analytics && !analyticsError && <p role="status" className="mb-6 text-muted">Loading restaurant analytics…</p>}
 
-        <div className="bg-surface p-6 rounded-2xl border border-line shadow-sm">
-          <div className="flex justify-between items-start">
-            <div>
-              <p className="text-sm font-bold text-subtle uppercase tracking-wider mb-1">Network GMV</p>
-              <h2 className="text-3xl font-bold text-ink">${mockStats.totalGMV.toLocaleString()}</h2>
-            </div>
-            <div className="p-3 bg-emerald-50 text-emerald-600 rounded-xl">
-              <TrendingUp size={24} />
-            </div>
+      {analytics && (
+        <>
+          <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {[
+              { label: 'Registered restaurants', count: analytics.registeredRestaurants, Icon: Store },
+              { label: 'Active restaurants', count: analytics.activeRestaurants, Icon: Activity, detail: 'At least one completed order in the last 30 days' },
+            ].map(({ label, count, Icon, detail }) => (
+              <div key={label} className="flex items-start justify-between gap-4 rounded-2xl border border-line bg-surface p-5 shadow-sm">
+                <div>
+                  <h2 className="text-sm font-bold text-muted">{label}</h2>
+                  <p className="mt-1 text-3xl font-bold text-ink">{count.toLocaleString()}</p>
+                  {detail && <p className="mt-1 text-sm text-muted">{detail}</p>}
+                </div>
+                <div className="rounded-xl bg-tint p-3 text-burgundy"><Icon size={24} aria-hidden="true" /></div>
+              </div>
+            ))}
           </div>
-        </div>
 
-        <div className="bg-surface p-6 rounded-2xl border border-line shadow-sm">
-          <div className="flex justify-between items-start">
-            <div>
-              <p className="text-sm font-bold text-subtle uppercase tracking-wider mb-1">Live Network Orders</p>
-              <h2 className="text-3xl font-bold text-ink">{mockStats.activeOrders}</h2>
+          <section aria-labelledby="restaurant-analytics" className="mb-8 rounded-2xl border border-line bg-surface p-4 shadow-sm sm:p-6">
+            <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <h2 id="restaurant-analytics" className="font-heading text-xl font-bold text-ink">Restaurants</h2>
+                <p className="mt-1 text-sm text-muted">Customer rankings require five published reviews.</p>
+              </div>
+              <label className="w-full text-sm font-bold text-ink sm:w-auto">
+                Search restaurants
+                <input type="search" value={search} onChange={(event) => setSearch(event.target.value)}
+                  placeholder="Name or city"
+                  className="mt-1 block w-full rounded-lg border border-line bg-paper px-3 py-2 font-normal" />
+              </label>
             </div>
-            <div className="p-3 bg-orange-50 text-orange-600 rounded-xl">
-              <Activity size={24} />
-            </div>
-          </div>
-        </div>
-      </div>
 
-      {/* --- BOTTOM ROW --- */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {restaurants.length === 0 ? (
+              <p role="status" className="py-4 text-muted">
+                {analytics.restaurants.length === 0 ? 'No registered restaurants yet.' : 'No restaurants match your search.'}
+              </p>
+            ) : (
+              <div className="overflow-x-auto" role="region" aria-label="Restaurant analytics table" tabIndex={0}>
+                <table className="w-full min-w-[38rem] text-left text-sm">
+                  <thead className="bg-paper text-muted">
+                    <tr>
+                      <th scope="col" className="p-3">Restaurant</th>
+                      <th scope="col" className="p-3">City</th>
+                      <th scope="col" className="p-3">Customer rating</th>
+                      <th scope="col" className="p-3">Trending meal · 7 days</th>
+                      <th scope="col" className="p-3">Profile</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {restaurants.map((restaurant) => (
+                      <tr key={restaurant.id} className="border-b border-line align-middle">
+                        <th scope="row" className="p-3 font-semibold text-ink">
+                          <div className="flex items-center gap-3">
+                            <div className="h-12 w-16 shrink-0 overflow-hidden rounded-lg bg-tint text-burgundy [&_.qb-cover]:size-full [&_img]:object-cover [&_.qb-placeholder]:grid [&_.qb-placeholder]:place-items-center [&_svg]:size-5">
+                              <RestaurantCover url={restaurant.coverImageUrl} loading="lazy" />
+                            </div>
+                            {restaurant.name}
+                          </div>
+                        </th>
+                        <td className="p-3 text-muted">{restaurant.city || '—'}</td>
+                        <td className="p-3">
+                          <div className="font-semibold text-ink">
+                            {restaurant.averageRating == null ? 'No rating' : `${restaurant.averageRating.toFixed(2)} / 5`}
+                            {' · '}{restaurant.reviewCount} {restaurant.reviewCount === 1 ? 'review' : 'reviews'}
+                          </div>
+                          <div className="mt-1 text-muted">{restaurant.rank == null ? 'Not enough reviews' : `Rank ${restaurant.rank}`}</div>
+                        </td>
+                        <td className="p-3 text-muted">
+                          {restaurant.trendingMeal ? (
+                            <>
+                              <div className="font-semibold text-ink">{restaurant.trendingMeal.name}</div>
+                              {restaurant.trendingMeal.units.toLocaleString()} {restaurant.trendingMeal.units === 1 ? 'unit' : 'units'} sold
+                            </>
+                          ) : 'No sales this week'}
+                        </td>
+                        <td className="p-3">
+                          <Link className="whitespace-nowrap font-semibold text-burgundy underline"
+                            aria-label={`View profile for ${restaurant.name}`} to={`/restaurants/${restaurant.id}`}>View profile</Link>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            <p className="mt-4 text-sm text-muted">
+              Historical sales and activity exclude orders archived before completion tracking. Older orders still marked completed use their last status update.
+            </p>
+          </section>
+        </>
+      )}
 
+      <div className="max-w-xl">
         {/* Onboarding Tool */}
         <div className="bg-surface p-6 rounded-2xl border border-line shadow-sm h-fit">
           <h2 className="font-heading text-lg font-bold text-ink mb-4 flex items-center gap-2">
@@ -113,29 +188,6 @@ export default function ModeratorDashboard() {
               </button>
             </div>
           )}
-        </div>
-
-        {/* Global Insights */}
-        <div className="bg-surface p-6 rounded-2xl border border-line shadow-sm">
-          <h2 className="font-heading text-lg font-bold text-ink mb-6 flex items-center gap-2">
-            <Utensils size={20} className="text-burgundy" />
-            Global Top Selling Items
-          </h2>
-          <div className="space-y-4">
-            {mockStats.topItems.map((item, index) => (
-              <div key={index} className="flex justify-between items-center p-4 bg-paper rounded-xl border border-line">
-                <div className="flex items-center gap-3">
-                  <span className="w-8 h-8 flex items-center justify-center bg-surface rounded-lg font-bold text-subtle shadow-sm">
-                    {index + 1}
-                  </span>
-                  <span className="font-bold text-muted">{item.name}</span>
-                </div>
-                <span className="text-sm font-bold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full">
-                  {item.sales} sold
-                </span>
-              </div>
-            ))}
-          </div>
         </div>
 
       </div>
