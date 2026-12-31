@@ -10,6 +10,7 @@ import userRoutes from "./routes/userRoutes.js";
 import menuRoutes from "./routes/menuRoutes.js";
 import orderRoutes from "./routes/orderRoutes.js";
 import homepageRoutes from "./routes/homepageRoutes.js";
+import moderatorRoutes from "./routes/moderatorRoutes.js";
 import restaurantRoutes from "./routes/restaurantRoutes.js";
 
 config();
@@ -95,6 +96,7 @@ app.use("/uploads", express.static("uploads", {
 app.use("/api/homepage", homepageRoutes);
 app.use("/api/restaurants", restaurantRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/moderator", moderatorRoutes);
 // app.use("/api/profile", userRoutes);
 app.use("/api/menu", menuRoutes);
 app.use("/api/orders", orderRoutes);

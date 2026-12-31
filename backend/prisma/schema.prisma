@@ -43,6 +43,7 @@ model Restaurant {
   coverImageUrl String? @map("cover_image_url")
   sampleMenuUrl String? @map("sample_menu_url")
   phone     String?
+  isDemo    Boolean     @default(false) @map("is_demo")
   users     User[]
   menuItems MenuItem[]
   orders    Order[]
@@ -98,11 +99,14 @@ model Order {
   createdAt  DateTime    @default(now()) @map("created_at")
   updatedAt  DateTime    @updatedAt @map("updated_at")
 
+  completedAt DateTime? @map("completed_at")
+
   items OrderItem[]
   restaurantId Int?        @map("restaurant_id")
   restaurant   Restaurant? @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
   review RestaurantReview?
 
+  @@index([completedAt, restaurantId])
   @@map("orders")
 }
 

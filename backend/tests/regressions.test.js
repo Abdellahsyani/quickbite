@@ -10,12 +10,12 @@ import { register, getRestaurant } from '../src/controllers/authController.js';
 
 process.env.JWT_SECRET = 'regression-test-secret';
 const response = () => ({ statusCode: 200, status(code) { this.statusCode = code; return this; }, json(body) { this.body = body; return this; } });
-const original = { userFind: prisma.user.findUnique, menuCreate: prisma.menuItem.create, menuUpdate: prisma.menuItem.updateMany, userUpdate: prisma.user.update, menuFind: prisma.menuItem.findMany, orderCreate: prisma.order.create, orderFind: prisma.order.findUnique, inviteFind: prisma.invite.findUnique, transaction: prisma.$transaction, restaurantFind: prisma.restaurant.findUnique };
+const original = { userFind: prisma.user.findUnique, menuCreate: prisma.menuItem.create, menuUpdate: prisma.menuItem.updateMany, userUpdate: prisma.user.updateMany, menuFind: prisma.menuItem.findMany, orderCreate: prisma.order.create, orderFind: prisma.order.findUnique, inviteFind: prisma.invite.findUnique, transaction: prisma.$transaction, restaurantFind: prisma.restaurant.findUnique };
 after(async () => {
   prisma.user.findUnique = original.userFind;
   prisma.menuItem.create = original.menuCreate;
   prisma.menuItem.updateMany = original.menuUpdate;
-  prisma.user.update = original.userUpdate;
+  prisma.user.updateMany = original.userUpdate;
   prisma.menuItem.findMany = original.menuFind;
   prisma.order.create = original.orderCreate;
   prisma.order.findUnique = original.orderFind;
@@ -61,10 +61,10 @@ test('menu create and multipart update retain account restaurant and image', asy
 });
 
 test('deactivation targets only staff in the admin restaurant and revokes sockets', async () => {
-  prisma.user.update = async ({ where, select }) => {
+  prisma.user.updateMany = async ({ where, data }) => {
     assert.deepEqual(where, { id: 2, restaurantId: 5, role: 'staff' });
-    assert.equal(select.password, undefined);
-    return { id: 2, isActive: false };
+    assert.deepEqual(data, { isActive: false });
+    return { count: 1 };
   };
   let disconnected = false;
   const res = response();

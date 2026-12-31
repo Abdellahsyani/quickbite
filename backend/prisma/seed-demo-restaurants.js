@@ -185,6 +185,11 @@ async function seed() {
           );
         }
 
+        await tx.restaurant.update({
+          where: { id: existing.restaurantId },
+          data: { isDemo: true },
+        });
+
         results.push({
           restaurant: `ID ${existing.restaurantId}`,
           email,
@@ -206,6 +211,7 @@ async function seed() {
         data: {
           name: `${name} (Demo)`,
           city,
+          isDemo: true,
           users: {
             create: {
               name: "QuickBite Demo Owner",
